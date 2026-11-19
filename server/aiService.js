@@ -11,115 +11,128 @@ if (apiKey) {
   }
 }
 
-// Built-in intelligent curation library for zero-setup instant demo
+// Built-in intelligent curation library tailored to Indian social contexts
 const CURATED_SHARED_TOPICS = [
   {
-    matcher: (c1, c2) => (c1.some(x => /coffee/i.test(x)) && c2.some(x => /coffee/i.test(x))),
-    headline: "☕ The 2026 Slow-Extraction Revolution",
-    summary: "New research from baristas in Zurich suggests that ultra-low temperature pour-overs actually extract sweeter aromatic aldehydes without the bitter chlorogenic acids.",
-    question: "Are you more of a fruit-forward light roast fan, or do you still crave that deep chocolatey body in the morning?",
+    matcher: (c1, c2) => (c1.some(x => /coffee|kaapi/i.test(x)) && c2.some(x => /coffee|kaapi/i.test(x))),
+    headline: "☕ The Chikmagalur Single-Estate Revolution",
+    summary: "Artisan roasters across South India are finding that shade-grown Arabica beans from Baba Budangiri extract sweeter jaggery and chocolate notes when brewed at 88°C.",
+    question: "Are you a purist for thick, frothy steel-tumbler filter kaapi, or do you love slow pour-overs on lazy Sunday mornings?",
     category: "shared",
-    tags: ["Specialty Coffee", "Brewing Science"],
+    tags: ["Filter Kaapi", "Chikmagalur", "Coffee Culture"],
     suggestedReplies: [
-      "Definitely light roast with bright floral notes!",
-      "I need bold, chocolatey espresso to survive",
-      "I tried cold drip recently and it changed my mind"
+      "Steel-tumbler filter kaapi forever!",
+      "Light roast pour-overs with subtle fruity notes",
+      "I need a strong morning brew just to open my eyes haha"
     ]
   },
   {
-    matcher: (c1, c2) => (c1.some(x => /synthwave|lo-fi|music/i.test(x)) && c2.some(x => /synthwave|lo-fi|music/i.test(x))),
-    headline: "🎧 The 2 AM Lo-Fi Nostalgia Mystery",
-    summary: "Neuromusicologists discovered that low-fidelity tape hiss and vinyl crackle activate parasympathetic calm in the brain faster than pure silence.",
-    question: "Do you have a go-to record or soundscape you put on when you want the rest of the world to just fade out?",
+    matcher: (c1, c2) => (c1.some(x => /music|coke studio|rahman|song/i.test(x)) && c2.some(x => /music|coke studio|rahman|song/i.test(x))),
+    headline: "🎧 Why 90s A.R. Rahman & Coke Studio Still Hit Differently",
+    summary: "Acoustic researchers noticed that early Rahman productions uniquely blend traditional Carnatic raagas with analog synths, creating a deep sense of late-night nostalgia.",
+    question: "What's the one timeless soundtrack or Coke Studio track you put on when you want the world to just pause?",
     category: "shared",
-    tags: ["Synthwave", "Soundscapes"],
+    tags: ["A.R. Rahman", "Coke Studio", "Indie Music"],
     suggestedReplies: [
-      "Endless chillwave playlists while working",
-      "Japanese 80s city pop when it's raining",
-      "Game soundtracks like Hyper Light Drifter"
+      "Roja or Dil Se on loop anytime",
+      "Coke Studio Pakistan classics like Chaap Tilak",
+      "Prateek Kuhad and acoustic indie melodies"
     ]
   },
   {
-    matcher: (c1, c2) => (c1.some(x => /cinema|sci-fi|film/i.test(x)) && c2.some(x => /cinema|sci-fi|film/i.test(x))),
-    headline: "🎬 Practical Effects vs. Generative VFX in Modern Cinema",
-    summary: "Filmmakers are staging a massive comeback for physical miniature sets, noting that actors react with 40% more micro-expressions when lighting is real.",
-    question: "What's the one movie scene that blew your mind simply because you knew they built it for real without green screens?",
+    matcher: (c1, c2) => (c1.some(x => /cinema|film|movie/i.test(x)) && c2.some(x => /cinema|film|movie/i.test(x))),
+    headline: "🎬 The Masterclass of Grounded Indian Cinema",
+    summary: "From classic Mani Ratnam frames to modern Malayalam cinema (like Manjummel Boys & Kumbalangi Nights), audiences are falling in love with realistic, character-driven storytelling.",
+    question: "What's one movie you watched recently that stayed in your thoughts for days after the credits rolled?",
     category: "shared",
-    tags: ["Cinema", "Sci-Fi Film"],
+    tags: ["Indian Cinema", "Storytelling"],
     suggestedReplies: [
-      "The rotating hallway in Inception",
-      "Blade Runner 2049's miniature city sets",
-      "Interstellar's black hole visual physics"
+      "Kumbalangi Nights was pure poetry",
+      "Mani Ratnam's Iruvar and Nayakan",
+      "Interstellar and Nolan's mind-benders"
     ]
   }
 ];
 
-// Option B: Disjoint bridging (introducing one person's world to the other)
+// Option B: Disjoint bridging (introducing one person's world to the other gently)
 const CURATED_BRIDGES = [
   {
-    matcher: (c1, c2) => (c1.some(x => /tech|coffee|code/i.test(x)) && c2.some(x => /bread|baking|gardening|history/i.test(x))),
-    headline: "🍞 Did You Know Fermentation is Basically Slow-Motion Debugging?",
-    summary: "Wild yeast sourdough and complex system design both depend on unseen micro-variables—hydration, ambient temperature, and patience. One small change shifts the entire outcome.",
-    question: "If you had to master one old-world, hands-on craft with zero screens allowed, what would you pick?",
+    matcher: (c1, c2) => (c1.some(x => /coffee|kaapi|tech/i.test(x)) && c2.some(x => /chai|tea|trek|cricket/i.test(x))),
+    headline: "☕ vs 🫖 The Great Debate: Degree Filter Kaapi vs. Tapri Masala Chai",
+    summary: "Both decoction-steeped filter kaapi and slow-simmered adrak-elaichi chai require exact timing and milk emulsification to hit that perfect comforting froth.",
+    question: "If you're at a railway station at 6 AM on a chilly morning, are you grabbing a piping hot kulhad of chai or a tumbler of kaapi?",
     category: "bridge",
-    tags: ["Cross-Pollination", "Craft & Science"],
+    tags: ["Chai vs Kaapi", "Morning Rituals"],
     suggestedReplies: [
-      "Sourdough or wood carving for sure",
-      "Restoring vintage watches or mechanics",
-      "Ceramics or building analog synthesizers"
+      "Hot cutting chai with extra adrak, no question!",
+      "Frothy filter kaapi in a brass dabarah",
+      "Depends on the city—Delhi chai, Bangalore kaapi!"
     ]
   },
   {
-    matcher: (c1, c2) => (c1.some(x => /history|roman/i.test(x)) && c2.some(x => /tech|game/i.test(x))),
-    headline: "🏛️ Ancient Concrete Just Stunned Modern Engineers Again",
-    summary: "Scientists confirmed that Roman seawalls used quicklime 'lime clasts' that self-heal micro-cracks whenever seawater touches them. It's essentially self-repairing architecture.",
-    question: "What ancient civilization or era would you visit for 24 hours if you had guaranteed return tickets?",
+    matcher: (c1, c2) => (c1.some(x => /cricket|ipl/i.test(x)) && c2.some(x => /tech|board game|strategy/i.test(x))),
+    headline: "🏏 How Data Analytics & Chess Strategy Quietly Reshaped the IPL",
+    summary: "Modern cricket captains now use algorithmic match-ups and field placements inspired by grandmaster chess openings to anticipate batsman strike rates in the death overs.",
+    question: "Do you prefer the tense, slow-burn psychological battle of Test cricket, or the wild unpredictable thrill of a last-over IPL chase?",
     category: "bridge",
-    tags: ["Ancient Engineering", "History Bridge"],
+    tags: ["Cricket Strategy", "Mind Games"],
     suggestedReplies: [
-      "Rome at the height of the Pax Romana",
-      "Alexandria and its legendary library",
-      "Kyoto during the Edo period"
+      "Nothing beats Day 5 of a thrilling Test match",
+      "Last-ball T20 finishes with everyone screaming",
+      "I just love watching the match with friends and chai"
+    ]
+  },
+  {
+    matcher: (c1, c2) => (c1.some(x => /trek|himalaya/i.test(x)) && c2.some(x => /tech|work|indoor/i.test(x))),
+    headline: "🏔️ Sprints vs. Summits: What Himalayan Treks Teach Us About Life",
+    summary: "Trek leaders say reaching high Himalayan passes like Hampta or Kedarkantha isn't about rushing—it's about finding an unhurried, rhythmic breathing pace that lasts for hours.",
+    question: "If you could disconnect completely and disappear into the mountains or coastal hills for 5 days, where would you head?",
+    category: "bridge",
+    tags: ["Mountain Escape", "Himalayas"],
+    suggestedReplies: [
+      "Old pine forests in Himachal or Uttarakhand",
+      "Western Ghats mist and coffee plantations in Coorg",
+      "Quiet beaches in Gokarna"
     ]
   }
 ];
 
-// Option C: Universal dilemmas & deep conversational curiosities
+// Option C: Universal dilemmas & warm nostalgic Indian icebreakers
 const UNIVERSAL_DILEMMAS = [
   {
-    headline: "⏳ The 10-Year Time Capsule Dilemma",
-    summary: "If you were asked to bury a single physical, non-digital object that summarizes your life and mind over the past decade, what item would make the cut?",
-    question: "What's one tangible souvenir, tool, or object you own that carries the most memories?",
+    headline: "🚂 The Sleeper-Class Window Seat Nostalgia",
+    summary: "Almost everyone carries a vivid memory of an Indian Railways train journey—the sound of chaiwallahs at dusk, the breeze from the window, and reading novels while stations drift past.",
+    question: "What was the most memorable train journey or road trip you ever took with family or friends?",
     category: "universal",
-    tags: ["Life Reflection", "Memory"],
+    tags: ["Indian Railways", "Road Trips", "Nostalgia"],
     suggestedReplies: [
-      "An old worn-out notebook full of sketches and ideas",
-      "A concert ticket or train pass from a spontaneous trip",
-      "My favorite coffee grinder that survived 4 moves"
+      "College trip to Goa on the Konkan Railway!",
+      "Overnight train journeys waking up to misty hills",
+      "Spontaneous road trip where we got lost and found great food"
     ]
   },
   {
-    headline: "🚀 The Interstellar Message Problem",
-    summary: "Astronomers recently simulated what humanity should transmit if we ever detect an extraterrestrial signal: mathematical equations, music, or a simple greeting?",
-    question: "If you had to pick one human song to send out into deep space to represent what being alive feels like, what track is playing?",
+    headline: "🌧️ The Monsoon Chai & Samosa Dilemma",
+    summary: "Meteorologists call it 'petrichor'—the earthy smell of first rain on dry soil. In India, it's an unspoken law to stop everything and grab something warm to snack on.",
+    question: "When it suddenly pours outside in the evening, what's your ultimate comfort food or track?",
     category: "universal",
-    tags: ["Hypothetical", "Music & Wonder"],
+    tags: ["Monsoon Magic", "Comfort Food"],
     suggestedReplies: [
-      "Something acoustic and raw like Nick Drake",
-      "A massive orchestral symphony like Beethoven's 9th",
-      "Ambient electronic beats like Brian Eno"
+      "Crispy onion pakodas with spicy green chutney",
+      "Hot samosas and masala chai with retro Bollywood songs",
+      "Standing in the balcony watching the rain with quiet music"
     ]
   },
   {
-    headline: "🗺️ The Spontaneous Weekend Escapade",
-    summary: "Psychologists found that the most restorative weekends are often the ones with zero advance itineraries—just a train ticket in an unfamiliar direction.",
-    question: "What was the most unplanned, spontaneous day or trip you ever took that turned out unforgettable?",
+    headline: "⏳ The Late-Night Canteen / Rooftop Memory",
+    summary: "Psychologists find that the closest lifelong friendships are forged not during big planned events, but during unstructured late-night conversations on balconies and college canteens.",
+    question: "What's one topic or memory from college or school that you and your friends still burst out laughing about?",
     category: "universal",
-    tags: ["Wanderlust", "Spontaneity"],
+    tags: ["Old Friends", "Unfiltered Memories"],
     suggestedReplies: [
-      "Missed a train and spent the day in a cozy mountain village",
-      "Drove out to the coast at 3 AM just to catch sunrise",
-      "Walked 15 miles across a city with no phone navigation"
+      "That one disastrous exam we all somehow cleared",
+      "Hostel room late-night conspiracy theories at 3 AM",
+      "Sneaking out for midnight parathas and chai"
     ]
   }
 ];
@@ -127,7 +140,7 @@ const UNIVERSAL_DILEMMAS = [
 /**
  * Generate a personalized icebreaker using Gemini AI or fallback synthesis
  */
-export async function generateIcebreaker({ userA, userB, chatHistory = [], forceCategory = null }) {
+export async function generateIcebreaker({ userA, userB, chatHistory = [] }) {
   const charsA = userA.characteristics || [];
   const charsB = userB.characteristics || [];
 
@@ -136,7 +149,7 @@ export async function generateIcebreaker({ userA, userB, chatHistory = [], force
     try {
       const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
       const prompt = `
-You are Bondfire AI, a warm, observant, and respectful conversation bridge.
+You are Bondfire AI, a warm, observant, and respectful conversation bridge for Indian friends.
 Your mission: Help two friends reconnect gently without awkwardness or pressure.
 
 User A's private traits (DO NOT EXPOSE DIRECTLY):
@@ -149,17 +162,17 @@ Recent chat history (if any):
 ${chatHistory.slice(-4).map(m => `${m.senderId}: ${m.content}`).join('\n') || 'None'}
 
 Goal:
-1. Determine if they have strong overlapping interests.
-2. If YES: Find a fascinating recent trend, curious insight, or fact that intersects their mutual passion.
+1. Determine if they have overlapping passions (e.g. coffee, music, cinema).
+2. If YES: Find a fascinating recent development, culturally resonant fact, or thought-provoking question.
 3. If NO (disjoint interests):
-   - Option B: Create a bridge by gently introducing an intriguing angle from one person's world to the other, or
-   - Option C: Pose a fun, thought-provoking universal dilemma.
-4. Craft an easy, low-pressure question that makes it effortless for either person to chime in.
+   - Option B: Create a bridge by gently connecting one person's world to the other (e.g. filter kaapi vs cutting chai, cricket analytics vs tech, mountain trekking vs work sprints).
+   - Option C: Pose a fun, nostalgic Indian universal dilemma (train journeys, monsoon memories, late-night canteen chats).
+4. Tone: Warm, relatable, friendly, culturally natural (Indian English, gentle, zero pressure).
 
 Respond ONLY with valid JSON in this exact structure:
 {
   "headline": "Short emoji-prefixed catchy headline",
-  "summary": "1-2 sentences of interesting fact, trending development, or curious thought",
+  "summary": "1-2 sentences of interesting fact, culturally relatable insight, or trending development",
   "question": "A friendly, open-ended question that sparks natural dialogue",
   "category": "shared" | "bridge" | "universal",
   "tags": ["Tag1", "Tag2"],
@@ -179,9 +192,9 @@ Respond ONLY with valid JSON in this exact structure:
         category: parsed.category || 'shared',
         tags: parsed.tags || ['Bondfire AI'],
         suggestedReplies: parsed.suggestedReplies || [
-          "That's so fascinating!",
-          "I actually have a strong opinion on this!",
-          "Tell me more!"
+          "That's so true!",
+          "I actually have a funny memory about this!",
+          "Haha tell me more!"
         ],
         replaced: false,
         repliedTo: false
@@ -191,7 +204,7 @@ Respond ONLY with valid JSON in this exact structure:
     }
   }
 
-  // Fallback Intelligent Synthesizer (Option B, C & Shared detection)
+  // Fallback Intelligent Synthesizer
   let chosen = null;
 
   // 1. Look for shared match

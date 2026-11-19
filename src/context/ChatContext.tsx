@@ -20,6 +20,7 @@ interface ChatContextType {
   updateProfile: (updates: Partial<User>) => Promise<void>;
   addContact: (identifier: string) => Promise<boolean>;
   resetDemo: () => Promise<void>;
+  clearChat: (convId?: string) => Promise<void>;
   sendTyping: () => void;
   stopTyping: () => void;
 }
@@ -169,11 +170,21 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
     };
 
+    const handleChatCleared = ({ conversationId }: { conversationId: string }) => {
+      if (conversationId === activeConversationId) {
+        setMessages([]);
+      }
+      if (currentUser) {
+        fetchConversations(currentUser.id);
+      }
+    };
+
     socket.on('message_received', handleMessageReceived);
     socket.on('conversation_updated', handleConversationUpdated);
     socket.on('global_update', handleGlobalUpdate);
     socket.on('user_typing', handleUserTyping);
     socket.on('user_stop_typing', handleUserStopTyping);
+    socket.on('chat_cleared', handleChatCleared);
 
     return () => {
       socket.off('message_received', handleMessageReceived);
@@ -181,6 +192,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
       socket.off('global_update', handleGlobalUpdate);
       socket.off('user_typing', handleUserTyping);
       socket.off('user_stop_typing', handleUserStopTyping);
+      socket.off('chat_cleared', handleChatCleared);
     };
   }, [socket, currentUser, activeConversationId, fetchConversations, fetchMessages]);
 
@@ -363,6 +375,22 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Clear current chat messages
+  const clearChat = async (convId?: string) => {
+    const targetId = convId || activeConversationId;
+    if (!targetId) return;
+
+    try {
+      await fetch(`/api/conversations/${targetId}/clear`, { method: 'POST' });
+      setMessages([]);
+      if (currentUser) {
+        await fetchConversations(currentUser.id);
+      }
+    } catch (err) {
+      console.error('Failed to clear chat:', err);
+    }
+  };
+
   const sendTyping = () => {
     if (!socket || !currentUser || !activeConversationId) return;
     socket.emit('typing', {
@@ -401,6 +429,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateProfile,
         addContact,
         resetDemo,
+        clearChat,
         sendTyping,
         stopTyping
       }}

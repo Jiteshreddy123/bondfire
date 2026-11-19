@@ -132,6 +132,14 @@ app.post('/api/conversations/:id/messages', (req, res) => {
   res.json({ message: msg });
 });
 
+// Clear conversation messages (Fresh clean start)
+app.post('/api/conversations/:id/clear', (req, res) => {
+  store.clearMessages(req.params.id);
+  io.to(req.params.id).emit('chat_cleared', { conversationId: req.params.id });
+  io.emit('conversation_updated', store.getConversation(req.params.id));
+  res.json({ success: true });
+});
+
 // Propose / update cadence (Rule #4: mutual agreement)
 app.post('/api/conversations/:id/cadence', (req, res) => {
   const { userId, days } = req.body;

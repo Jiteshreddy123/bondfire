@@ -84,7 +84,7 @@ export const AddContactModal: React.FC<AddContactModalProps> = ({ isOpen, onClos
                 type="text"
                 value={identifier}
                 onChange={e => setIdentifier(e.target.value)}
-                placeholder="e.g. +1 (555) 456-7890 or @samira"
+                placeholder="e.g. +91 98123 45678 or @ananya"
                 className="w-full bg-pastel-canvas/50 border border-pastel-border rounded-2xl pl-10 pr-3.5 py-2.5 text-xs text-pastel-textMain placeholder:text-pastel-textLight focus:bg-white focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition shadow-inner"
                 autoFocus
               />

@@ -8,19 +8,19 @@ interface ProfileModalProps {
 }
 
 const PRESET_CHARACTERISTICS = [
-  'Specialty Coffee Brewing',
-  'Sci-Fi Cinema & Novels',
-  'Indie Game Development',
-  'Bouldering & Climbing',
-  'Sourdough Baking',
-  'Ancient History',
-  'Retro Synthwave & Vinyl',
-  'Board Games & Strategy',
-  'Urban Photography',
-  'Mechanical Keyboards',
-  'Trail Running & Hiking',
-  'Podcasts & Philosophy',
-  'Cooking & Street Food'
+  'South Indian Filter Kaapi',
+  'Tapri Masala Chai & Street Food',
+  'A.R. Rahman & Coke Studio',
+  'Test Cricket & IPL Strategy',
+  'Sci-Fi Cinema & Nolan Thrillers',
+  'Mani Ratnam & Malayalam Films',
+  'Himalayan Treks & Backpacking',
+  'Weekend Badminton & Fitness',
+  'Indie Board Games (Catan, Splendor)',
+  'Clay Pottery & Terracotta Art',
+  'Heritage Walks & Monument Photography',
+  'Retro 90s Bollywood Nostalgia',
+  'Mechanical Keyboards'
 ];
 
 export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) => {

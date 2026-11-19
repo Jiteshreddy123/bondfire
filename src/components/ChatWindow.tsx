@@ -3,7 +3,7 @@ import {
   Send,
   Flame,
   Calendar,
-  FastForward,
+  RotateCcw,
   Shield,
   CheckCheck
 } from 'lucide-react';
@@ -22,7 +22,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
     messages,
     sendMessage,
     triggerIcebreaker,
-    fastForward,
+    clearChat,
     typingUsers,
     sendTyping,
     stopTyping
@@ -30,7 +30,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
 
   const [inputText, setInputText] = useState('');
   const [isSparking, setIsSparking] = useState(false);
-  const [isFastForwarding, setIsFastForwarding] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -70,15 +69,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
       await triggerIcebreaker();
     } finally {
       setIsSparking(false);
-    }
-  };
-
-  const handleSimulateFastForward = async (days: number) => {
-    setIsFastForwarding(true);
-    try {
-      await fastForward(days);
-    } finally {
-      setIsFastForwarding(false);
     }
   };
 
@@ -149,15 +139,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
             )}
           </button>
 
-          {/* Simulate Fast-Forward Button */}
+          {/* Clear Chat Button */}
           <button
-            onClick={() => handleSimulateFastForward(7)}
-            disabled={isFastForwarding}
-            title="Simulate 7 days of inactivity to test automated trigger"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-lavender hover:bg-purple-100 border border-pastel-lavenderBorder text-xs font-semibold text-pastel-lavenderText transition active:scale-95 shadow-xs"
+            onClick={() => clearChat()}
+            title="Clear Chat Messages"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 hover:text-red-600 border border-pastel-border text-xs font-semibold text-pastel-textMuted transition active:scale-95 shadow-xs"
           >
-            <FastForward className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Simulate</span> +7d Inactivity
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Clear Chat</span>
           </button>
 
           {/* Trigger AI Icebreaker Now */}

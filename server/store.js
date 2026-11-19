@@ -9,66 +9,66 @@ const DATA_FILE = path.join(__dirname, 'bondfire_db.json');
 const INITIAL_SEEDS = {
   users: [
     {
-      id: 'user_alex',
-      name: 'Alex Rivera',
-      username: 'alex',
-      phone: '+1 (555) 234-8901',
-      email: 'alex@bondfire.app',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      bio: 'Coffee geek & tech builder. Bad at keeping in touch, but I always care.',
+      id: 'user_arjun',
+      name: 'Arjun Sharma',
+      username: 'arjun',
+      phone: '+91 98765 43210',
+      email: 'arjun@bondfire.app',
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
+      bio: 'Bangalore tech builder & filter coffee enthusiast. Terrible at texting back, but always here.',
       characteristics: [
-        'Specialty Coffee Brewing (V60 & AeroPress)',
-        'Sci-Fi Cinema (Interstellar, Arrival, Blade Runner 2049)',
-        'Indie Board Games & Social Deduction',
-        'Synthwave & Ambient Lo-Fi Beats',
-        'Urban Photography & Night Walks',
+        'South Indian Filter Kaapi & Specialty Pour Overs',
+        'Sci-Fi Cinema & Christopher Nolan Movies',
+        'Weekend Badminton & Fitness',
+        'Indie Board Games (Catan, Splendor)',
+        'Coke Studio & Acoustic Indie Rock',
         'Mechanical Keyboards'
       ],
       createdAt: Date.now() - 30 * 86400000
     },
     {
-      id: 'user_samira',
-      name: 'Samira Chen',
-      username: 'samira',
-      phone: '+1 (555) 456-7890',
-      email: 'samira@bondfire.app',
-      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80',
-      bio: 'Game designer & climbing enthusiast. Looking for my next favorite espresso.',
+      id: 'user_ananya',
+      name: 'Ananya Iyer',
+      username: 'ananya',
+      phone: '+91 98123 45678',
+      email: 'ananya@bondfire.app',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+      bio: 'Product designer in Indiranagar. Constantly hunting for the perfect Mysore Pak & Kaapi.',
       characteristics: [
-        'Specialty Single-Origin Coffee & Espresso Profiling',
-        'Indie Game Development & Narrative Design',
-        'Bouldering & Indoor Rock Climbing',
-        'Japanese Cinema & Studio Ghibli',
-        'Lo-Fi Electronic & Chillwave'
+        'Authentic Degree Filter Kaapi & Bean Profiling',
+        'Carnatic Fusion & A.R. Rahman Classics',
+        'Mani Ratnam & Malayalam Cinema',
+        'Clay Pottery & Terracotta Art',
+        'Indie Board Games & Storytelling'
       ],
       createdAt: Date.now() - 25 * 86400000
     },
     {
-      id: 'user_marcus',
-      name: 'Marcus Vance',
-      username: 'marcus',
-      phone: '+1 (555) 789-0123',
-      email: 'marcus@bondfire.app',
+      id: 'user_rohan',
+      name: 'Rohan Verma',
+      username: 'rohan',
+      phone: '+91 97654 32109',
+      email: 'rohan@bondfire.app',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-      bio: 'Baker by weekend, amateur Roman historian by night.',
+      bio: 'Old Delhi street food explorer, die-hard cricket fan, and weekend Himalayan trekker.',
       characteristics: [
-        'Wild Yeast Sourdough Bread Baking',
-        'Ancient Roman Military & Architectural History',
-        'Organic Vegetable Gardening & Heirloom Seeds',
-        '80s Classic Hard Rock & Vinyl Collecting',
-        'Hand-tool Woodworking'
+        'Street Food Walks & Masala Chai',
+        'Test Cricket & IPL Strategy',
+        'Himalayan High-Altitude Treks (Kedarkantha, Hampta Pass)',
+        '90s Bollywood Nostalgia & Kishore Kumar',
+        'Historical Architecture & Monument Photography'
       ],
       createdAt: Date.now() - 20 * 86400000
     }
   ],
   conversations: [
     {
-      id: 'conv_alex_samira',
-      participantIds: ['user_alex', 'user_samira'],
+      id: 'conv_arjun_ananya',
+      participantIds: ['user_arjun', 'user_ananya'],
       cadenceDays: 7, // 1 week mutually agreed
       cadenceProposals: {
-        'user_alex': 7,
-        'user_samira': 7
+        'user_arjun': 7,
+        'user_ananya': 7
       },
       cadenceAgreed: true,
       lastActivityAt: Date.now() - (6.5 * 86400000), // 6.5 days dormant (ready for icebreaker!)
@@ -77,12 +77,12 @@ const INITIAL_SEEDS = {
       status: 'active'
     },
     {
-      id: 'conv_alex_marcus',
-      participantIds: ['user_alex', 'user_marcus'],
+      id: 'conv_arjun_rohan',
+      participantIds: ['user_arjun', 'user_rohan'],
       cadenceDays: 14, // 2 weeks mutually agreed
       cadenceProposals: {
-        'user_alex': 14,
-        'user_marcus': 14
+        'user_arjun': 14,
+        'user_rohan': 14
       },
       cadenceAgreed: true,
       lastActivityAt: Date.now() - (15 * 86400000), // 15 days dormant (past due for zero-overlap bridge!)
@@ -92,41 +92,41 @@ const INITIAL_SEEDS = {
     }
   ],
   messages: [
-    // Seed messages between Alex and Samira
+    // Seed messages between Arjun and Ananya
     {
       id: 'msg_1',
-      conversationId: 'conv_alex_samira',
-      senderId: 'user_samira',
+      conversationId: 'conv_arjun_ananya',
+      senderId: 'user_ananya',
       type: 'text',
-      content: 'Hey Alex! Did you ever end up trying that natural Ethiopian bean from the roastery downtown?',
+      content: 'Arjun! Did you finally check out that new roastery in Koramangala they were raving about?',
       timestamp: Date.now() - (7 * 86400000),
       status: 'read'
     },
     {
       id: 'msg_2',
-      conversationId: 'conv_alex_samira',
-      senderId: 'user_alex',
+      conversationId: 'conv_arjun_ananya',
+      senderId: 'user_arjun',
       type: 'text',
-      content: 'Yes! Super floral and tasted like blueberries. Easily my favorite brew this month.',
+      content: 'Yes! Had their Chikmagalur single-estate brew yesterday. Hands down the smoothest cup I’ve had in months.',
       timestamp: Date.now() - (6.5 * 86400000),
       status: 'read'
     },
-    // Seed message between Alex and Marcus
+    // Seed messages between Arjun and Rohan
     {
-      id: 'msg_m1',
-      conversationId: 'conv_alex_marcus',
-      senderId: 'user_marcus',
+      id: 'msg_r1',
+      conversationId: 'conv_arjun_rohan',
+      senderId: 'user_rohan',
       type: 'text',
-      content: 'Great catching up at the reunion last month Alex! Hope your projects are going well.',
+      content: 'Arjun bhai! Great catching up at the college reunion last month. Hope Bangalore traffic is treating you gently!',
       timestamp: Date.now() - (16 * 86400000),
       status: 'read'
     },
     {
-      id: 'msg_m2',
-      conversationId: 'conv_alex_marcus',
-      senderId: 'user_alex',
+      id: 'msg_r2',
+      conversationId: 'conv_arjun_rohan',
+      senderId: 'user_arjun',
       type: 'text',
-      content: 'Same here Marcus! Always good to see you man.',
+      content: 'Haha same here Rohan! Always good seeing you man. We definitely need to plan that Hampta Pass trek soon.',
       timestamp: Date.now() - (15 * 86400000),
       status: 'read'
     }
@@ -142,7 +142,13 @@ export class Store {
     try {
       if (fs.existsSync(DATA_FILE)) {
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        // If it's old legacy users (Alex/Samira), upgrade to Indian seeds!
+        if (parsed.users && parsed.users.some(u => u.username === 'alex')) {
+          this.save(INITIAL_SEEDS);
+          return JSON.parse(JSON.stringify(INITIAL_SEEDS));
+        }
+        return parsed;
       }
     } catch (e) {
       console.warn('Could not read existing store file, initializing seeds:', e.message);
@@ -246,6 +252,18 @@ export class Store {
     }
     this.save();
     return msg;
+  }
+
+  clearMessages(conversationId) {
+    this.data.messages = this.data.messages.filter(m => m.conversationId !== conversationId);
+    const conv = this.getConversation(conversationId);
+    if (conv) {
+      conv.activeIcebreakerId = null;
+      conv.lastIcebreakerAt = null;
+      conv.lastActivityAt = Date.now();
+    }
+    this.save();
+    return true;
   }
 
   replaceActiveIcebreaker(conversationId, newIcebreakerMessage) {
