@@ -4,8 +4,7 @@
 
 @layer base {
   html {
-    /* Clean, crisp 100% natural scale */
-    zoom: var(--app-zoom, 1.0);
+    font-size: 15px; /* Clean, perfectly proportioned base font scale matching the screenshot */
   }
   
   body {
