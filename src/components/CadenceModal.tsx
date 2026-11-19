@@ -12,25 +12,25 @@ const CADENCE_OPTIONS = [
     days: 3,
     label: 'Every 3 Days',
     subtitle: 'Close Circle',
-    description: 'Best for close friends or active project partners who like staying in constant touch.'
+    description: 'Best for close buddies or active collaborators who love keeping the flame bright.'
   },
   {
     days: 7,
     label: 'Every 1 Week (7 Days)',
-    subtitle: 'Recommended Balance',
+    subtitle: 'Recommended Sweet Spot',
     description: 'The golden balance: drops an icebreaker once a week whenever conversation naturally dips.'
   },
   {
     days: 14,
     label: 'Every 2 Weeks (14 Days)',
     subtitle: 'Casual Catch-up',
-    description: 'Gentle bi-weekly rhythm for old classmates, distant buddies, and casual acquaintances.'
+    description: 'Gentle bi-weekly rhythm for old classmates, distant friends, and casual acquaintances.'
   },
   {
     days: 30,
     label: 'Every 1 Month (30 Days)',
-    subtitle: 'Low Maintenance',
-    description: 'Guarantees you never go a full month without a spontaneous spark, with zero pressure.'
+    subtitle: 'Zero Pressure',
+    description: 'Guarantees you never go a full month without a spontaneous spark, with zero guilt.'
   }
 ];
 
@@ -44,7 +44,6 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
   if (!isOpen || !activeConversation || !currentUser) return null;
 
   const otherUser = activeConversation.otherUser;
-  const myProposal = activeConversation.cadenceProposals?.[currentUser.id];
   const otherParticipantId = activeConversation.participantIds.find(id => id !== currentUser.id);
   const otherProposal = otherParticipantId ? activeConversation.cadenceProposals?.[otherParticipantId] : null;
 
@@ -59,22 +58,22 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#151b28] border border-slate-700/80 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white border border-pastel-border rounded-3xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+        <div className="px-6 py-4.5 border-b border-pastel-border flex items-center justify-between bg-pastel-canvas/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-brand-400" />
+            <div className="w-9 h-9 rounded-2xl bg-pastel-peach border border-pastel-peachBorder flex items-center justify-center shadow-xs">
+              <Calendar className="w-5 h-5 text-brand-600" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-100">Icebreaker Frequency</h2>
-              <p className="text-xs text-slate-400">Mutually agreed check-in cadence</p>
+              <h2 className="text-base font-bold text-pastel-textMain">Bridge Frequency</h2>
+              <p className="text-xs text-pastel-textMuted">Mutual check-in cadence</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 rounded-xl text-pastel-textMuted hover:text-pastel-textMain hover:bg-stone-100 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -83,18 +82,18 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
         {/* Content */}
         <div className="p-6 space-y-4">
           {/* Mutual Agreement Status Badge */}
-          <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+          <div className="p-3.5 rounded-2xl bg-pastel-canvas/60 border border-pastel-border flex items-center justify-between text-xs shadow-inner">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-brand-400" />
-              <span className="text-slate-300 font-medium">Mutual Agreement:</span>
+              <Users className="w-4 h-4 text-brand-500" />
+              <span className="text-stone-700 font-bold">Consensus Status:</span>
             </div>
             {activeConversation.cadenceAgreed ? (
-              <span className="px-2.5 py-0.5 rounded-full text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 font-semibold flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full text-pastel-sageText bg-pastel-sage border border-pastel-sageBorder font-bold flex items-center gap-1 shadow-xs">
                 <Check className="w-3 h-3" />
                 Agreed ({activeConversation.cadenceDays} Days)
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 rounded-full text-amber-400 bg-amber-950/60 border border-amber-500/30 font-semibold flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full text-pastel-peachText bg-pastel-peach border border-pastel-peachBorder font-bold flex items-center gap-1 shadow-xs">
                 <Clock className="w-3 h-3" />
                 Pending Consensus
               </span>
@@ -102,8 +101,8 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
           </div>
 
           {otherProposal && (
-            <p className="text-[11px] text-slate-400 italic">
-              {otherUser?.name || 'Contact'} currently prefers: <strong>Every {otherProposal} Days</strong>.
+            <p className="text-[11px] text-pastel-textMuted italic">
+              {otherUser?.name || 'Contact'} currently prefers: <strong className="text-pastel-textMain">Every {otherProposal} Days</strong>.
             </p>
           )}
 
@@ -115,29 +114,29 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
                 <div
                   key={opt.days}
                   onClick={() => setSelectedDays(opt.days)}
-                  className={`p-3.5 rounded-xl border cursor-pointer transition duration-150 flex items-start gap-3 ${
+                  className={`p-3.5 rounded-2xl border cursor-pointer transition duration-150 flex items-start gap-3 ${
                     isSelected
-                      ? 'bg-brand-500/10 border-brand-500/60 shadow-lg shadow-brand-500/5'
-                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
+                      ? 'bg-pastel-peach/40 border-brand-400 shadow-soft ring-1 ring-brand-200'
+                      : 'bg-white border-pastel-border hover:border-brand-200 hover:bg-stone-50 shadow-xs'
                   }`}
                 >
                   <div
                     className={`w-4 h-4 rounded-full mt-0.5 flex items-center justify-center border transition ${
                       isSelected
                         ? 'border-brand-500 bg-brand-500 text-white'
-                        : 'border-slate-600 bg-transparent'
+                        : 'border-stone-300 bg-white'
                     }`}
                   >
                     {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-0.5">
-                      <span className="text-xs font-bold text-slate-100">{opt.label}</span>
-                      <span className="text-[10px] text-brand-400 font-semibold uppercase tracking-wider">
+                      <span className="text-xs font-bold text-pastel-textMain">{opt.label}</span>
+                      <span className="text-[10px] text-brand-600 font-bold uppercase tracking-wider">
                         {opt.subtitle}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-normal">
+                    <p className="text-[11px] text-pastel-textMuted leading-normal">
                       {opt.description}
                     </p>
                   </div>
@@ -146,18 +145,18 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
             })}
           </div>
 
-          <p className="text-[11px] text-slate-400 leading-relaxed bg-black/20 p-2.5 rounded-lg border border-slate-800/80">
-            💡 <strong>Smart rule:</strong> The dormancy timer only ticks while the chat is quiet.
-            Any normal message you or {otherUser?.name || 'your friend'} send automatically resets the clock!
+          <p className="text-[11px] text-pastel-textMuted leading-relaxed bg-pastel-canvas/40 p-3 rounded-2xl border border-pastel-border">
+            🌿 <strong>Calm rule:</strong> The dormancy timer only advances while the chat is peaceful.
+            Any message either of you sends softly resets the clock!
           </p>
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-800 bg-slate-900 flex items-center justify-end gap-3">
+        <div className="px-6 py-4 border-t border-pastel-border bg-pastel-canvas/40 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition"
+            className="px-4 py-2 text-xs font-semibold text-pastel-textMuted hover:text-pastel-textMain transition"
           >
             Cancel
           </button>
@@ -165,9 +164,9 @@ export const CadenceModal: React.FC<CadenceModalProps> = ({ isOpen, onClose }) =
             type="button"
             onClick={handleSave}
             disabled={isUpdating}
-            className="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-brand-500/20 active:scale-95"
+            className="px-5 py-2.5 bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-white rounded-xl text-xs font-bold transition shadow-soft hover:shadow-medium active:scale-95"
           >
-            {isUpdating ? 'Saving...' : 'Set Interval Preference'}
+            {isUpdating ? 'Saving...' : 'Set Frequency'}
           </button>
         </div>
       </div>

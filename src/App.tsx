@@ -16,21 +16,21 @@ const MainApp: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="h-screen w-screen bg-[#0c0f17] flex flex-col items-center justify-center">
-        <div className="w-16 h-16 rounded-2xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center mb-4">
+      <div className="h-screen w-screen bg-pastel-bg flex flex-col items-center justify-center select-none">
+        <div className="w-16 h-16 rounded-3xl bg-pastel-peach border border-pastel-peachBorder flex items-center justify-center mb-4 shadow-soft">
           <Flame className="w-8 h-8 text-brand-500 animate-flame-pulse" />
         </div>
-        <div className="text-base font-bold text-slate-100 font-['Outfit']">
+        <div className="text-base font-bold text-pastel-textMain font-['Outfit']">
           Kindling Bondfire...
         </div>
-        <div className="text-xs text-slate-400 mt-1">Connecting without the awkwardness</div>
+        <div className="text-xs text-pastel-textMuted mt-1">Connecting without the awkwardness</div>
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0c0f17] overflow-hidden">
-      {/* Top Bar with Demo Persona Switcher */}
+    <div className="h-screen w-screen flex flex-col bg-pastel-bg text-pastel-textMain overflow-hidden select-none">
+      {/* Top Bar with Demo Persona Switcher & Zoom Controls */}
       <UserSwitcher onOpenProfile={() => setIsProfileOpen(true)} />
 
       {/* Main Chat Layout */}

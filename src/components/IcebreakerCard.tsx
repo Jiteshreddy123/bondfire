@@ -22,23 +22,23 @@ export const IcebreakerCard: React.FC<IcebreakerCardProps> = ({
     switch (data.category) {
       case 'shared':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder shadow-xs">
             <Flame className="w-3.5 h-3.5 text-brand-500" />
             Shared Passion
           </span>
         );
       case 'bridge':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pastel-lavender text-pastel-lavenderText border border-pastel-lavenderBorder shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-purple-500" />
             Curiosity Bridge (Option B)
           </span>
         );
       case 'universal':
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-400" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pastel-sky text-pastel-skyText border border-pastel-skyBorder shadow-xs">
+            <HelpCircle className="w-3.5 h-3.5 text-sky-500" />
             Universal Dilemma (Option C)
           </span>
         );
@@ -48,50 +48,49 @@ export const IcebreakerCard: React.FC<IcebreakerCardProps> = ({
   return (
     <div className="w-full my-6 flex flex-col items-center">
       {/* Decorative center divider */}
-      <div className="flex items-center gap-3 w-full max-w-lg mb-2">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent to-brand-500/30" />
-        <div className="flex items-center gap-1.5 text-xs text-brand-400 font-medium px-2 py-0.5 rounded-full bg-brand-950/60 border border-brand-500/20">
-          <Flame className="w-3 h-3 text-brand-500 animate-pulse" />
-          Bondfire AI Mediator
+      <div className="flex items-center gap-3 w-full max-w-lg mb-2.5">
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent to-brand-300" />
+        <div className="flex items-center gap-1.5 text-xs text-brand-600 font-semibold px-3 py-1 rounded-full bg-white border border-brand-200 shadow-soft">
+          <Flame className="w-3.5 h-3.5 text-brand-500 animate-flame-pulse" />
+          <span>Bondfire AI Bridge</span>
         </div>
-        <div className="h-px flex-1 bg-gradient-to-l from-transparent to-brand-500/30" />
+        <div className="h-px flex-1 bg-gradient-to-l from-transparent to-brand-300" />
       </div>
 
-      {/* Main Ember Glow Card */}
+      {/* Main Warm Pastel Glow Card */}
       <div className="w-full max-w-lg relative group">
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-brand-500 to-amber-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500" />
-        <div className="relative rounded-2xl bg-gradient-to-b from-[#182030] to-[#121622] border border-brand-500/30 p-5 shadow-2xl">
+        <div className="rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FFF9F3] to-[#FFF4EC] border-2 border-brand-200/90 p-5 sm:p-6 shadow-medium transition-all duration-300 hover:shadow-peach-glow">
           {/* Header */}
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-3.5">
             <div className="flex items-center gap-2">
               {getCategoryBadge()}
               {data.replaced && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-full">
-                  <RefreshCw className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1 text-[11px] text-pastel-textMuted bg-white/90 px-2.5 py-0.5 rounded-full border border-pastel-border shadow-xs">
+                  <RefreshCw className="w-3 h-3 text-brand-500" />
                   Refreshed prompt
                 </span>
               )}
             </div>
-            <span className="text-[11px] text-slate-500 font-medium">{formattedTime}</span>
+            <span className="text-[11px] text-pastel-textLight font-medium">{formattedTime}</span>
           </div>
 
           {/* Headline */}
-          <h3 className="text-base sm:text-lg font-bold text-slate-100 mb-2 leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-pastel-textMain mb-2.5 leading-snug">
             {data.headline}
           </h3>
 
           {/* Summary / Trending Fact */}
-          <p className="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed bg-black/20 p-3 rounded-xl border border-white/5">
+          <p className="text-xs sm:text-sm text-stone-700 mb-4 leading-relaxed bg-white/90 p-3.5 rounded-2xl border border-stone-200/70 shadow-xs">
             {data.summary}
           </p>
 
-          {/* Question / Icebreaker */}
-          <div className="bg-brand-950/40 border border-brand-500/20 rounded-xl p-3.5 mb-4">
-            <div className="text-[11px] uppercase tracking-wider text-brand-400 font-semibold mb-1 flex items-center gap-1">
-              <MessageCircle className="w-3.5 h-3.5" />
+          {/* Question Box */}
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 rounded-2xl p-4 mb-4 shadow-xs">
+            <div className="text-[11px] uppercase tracking-wider text-amber-800 font-bold mb-1.5 flex items-center gap-1.5">
+              <MessageCircle className="w-3.5 h-3.5 text-amber-600" />
               Conversation Starter
             </div>
-            <p className="text-sm font-medium text-amber-100 italic">
+            <p className="text-sm font-semibold text-amber-950 italic leading-relaxed">
               "{data.question}"
             </p>
           </div>
@@ -102,7 +101,7 @@ export const IcebreakerCard: React.FC<IcebreakerCardProps> = ({
               {data.tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="text-[10px] uppercase tracking-wider text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded-md border border-slate-700/50"
+                  className="text-[10px] font-semibold text-stone-600 bg-white px-2.5 py-1 rounded-lg border border-stone-200 shadow-xs"
                 >
                   #{tag}
                 </span>
@@ -110,17 +109,17 @@ export const IcebreakerCard: React.FC<IcebreakerCardProps> = ({
             </div>
           )}
 
-          {/* Quick Reaction Pills */}
+          {/* Suggested Reply Buttons */}
           <div>
-            <div className="text-[11px] text-slate-400 font-medium mb-2">
-              Tap a quick response to break the ice:
+            <div className="text-[11px] text-pastel-textMuted font-semibold mb-2">
+              Tap a starter to break the ice effortlessly:
             </div>
             <div className="flex flex-wrap gap-2">
               {data.suggestedReplies.map((reply, idx) => (
                 <button
                   key={idx}
                   onClick={() => onSelectReply(reply)}
-                  className="text-xs bg-slate-800/90 hover:bg-brand-600 hover:text-white text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 hover:border-brand-500 transition-all duration-200 text-left font-medium active:scale-95"
+                  className="text-xs bg-white hover:bg-brand-500 hover:text-white text-stone-700 px-3.5 py-2 rounded-xl border border-stone-200 hover:border-brand-500 transition-all duration-200 text-left font-semibold shadow-soft active:scale-95"
                 >
                   "{reply}"
                 </button>
@@ -128,21 +127,21 @@ export const IcebreakerCard: React.FC<IcebreakerCardProps> = ({
             </div>
           </div>
 
-          {/* Status footer */}
-          <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+          {/* Footer note */}
+          <div className="mt-4 pt-3 border-t border-brand-200/60 flex items-center justify-between text-[11px] text-pastel-textMuted">
             <span className="flex items-center gap-1.5">
               {data.repliedTo ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-300 font-medium">Ice broken & conversation reignited!</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-emerald-700 font-bold">Ice broken & conversation reignited!</span>
                 </>
               ) : (
-                <span className="italic text-slate-400">
+                <span className="italic text-pastel-textMuted">
                   Zero pressure: bot initiated, no awkwardness.
                 </span>
               )}
             </span>
-            <span className="text-slate-500">Auto-replacing on next cycle if untouched</span>
+            <span className="text-stone-400 font-medium">Replaces itself on next cycle</span>
           </div>
         </div>
       </div>

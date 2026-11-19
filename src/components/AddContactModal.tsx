@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, UserPlus, Phone, Mail, AtSign, Sparkles } from 'lucide-react';
+import { X, UserPlus, AtSign, Sparkles } from 'lucide-react';
 import { useChat } from '../context/ChatContext';
 
 interface AddContactModalProps {
@@ -49,26 +49,25 @@ export const AddContactModal: React.FC<AddContactModalProps> = ({ isOpen, onClos
     }
   };
 
-  // Demo suggestions (users other than current)
   const availableUsers = users.filter(u => u.id !== currentUser?.id);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#151b28] border border-slate-700/80 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white border border-pastel-border rounded-3xl w-full max-w-md overflow-hidden shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+        <div className="px-6 py-4.5 border-b border-pastel-border flex items-center justify-between bg-pastel-canvas/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center">
-              <UserPlus className="w-5 h-5 text-brand-400" />
+            <div className="w-9 h-9 rounded-2xl bg-pastel-peach border border-pastel-peachBorder flex items-center justify-center shadow-xs">
+              <UserPlus className="w-5 h-5 text-brand-600" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-100">Add New Connection</h2>
-              <p className="text-xs text-slate-400">Connect by phone, email, or username</p>
+              <h2 className="text-base font-bold text-pastel-textMain">Add Connection</h2>
+              <p className="text-xs text-pastel-textMuted">Connect by phone, email, or username</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 rounded-xl text-pastel-textMuted hover:text-pastel-textMain hover:bg-stone-100 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,7 +76,7 @@ export const AddContactModal: React.FC<AddContactModalProps> = ({ isOpen, onClos
         {/* Content */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-pastel-textMain uppercase tracking-wider mb-2">
               Phone Number, Email, or @Username
             </label>
             <div className="relative">
@@ -86,41 +85,41 @@ export const AddContactModal: React.FC<AddContactModalProps> = ({ isOpen, onClos
                 value={identifier}
                 onChange={e => setIdentifier(e.target.value)}
                 placeholder="e.g. +1 (555) 456-7890 or @samira"
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-brand-500 transition"
+                className="w-full bg-pastel-canvas/50 border border-pastel-border rounded-2xl pl-10 pr-3.5 py-2.5 text-xs text-pastel-textMain placeholder:text-pastel-textLight focus:bg-white focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition shadow-inner"
                 autoFocus
               />
-              <div className="absolute left-3.5 top-3 text-slate-500">
+              <div className="absolute left-3.5 top-3 text-stone-400">
                 <AtSign className="w-4 h-4" />
               </div>
             </div>
-            {error && <p className="text-xs text-red-400 mt-1.5 font-medium">{error}</p>}
+            {error && <p className="text-xs text-red-500 mt-1.5 font-semibold">{error}</p>}
           </div>
 
           {/* Quick Add Demo Users */}
           {availableUsers.length > 0 && (
             <div className="pt-2">
-              <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-amber-400" />
-                Quick-Connect Demo Contacts:
+              <div className="text-[11px] font-bold text-pastel-textMuted uppercase tracking-wider mb-2 flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-amber-500" />
+                Quick-Connect Demo Friends:
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {availableUsers.map(u => (
                   <button
                     key={u.id}
                     type="button"
                     onClick={() => handleQuickAdd(u.username)}
-                    className="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition text-left group"
+                    className="w-full flex items-center justify-between p-3 rounded-2xl bg-pastel-canvas/40 hover:bg-pastel-peach/40 border border-pastel-border hover:border-brand-200 transition text-left group shadow-xs"
                   >
                     <div className="flex items-center gap-2.5">
-                      <img src={u.avatar} alt={u.name} className="w-7 h-7 rounded-full object-cover" />
+                      <img src={u.avatar} alt={u.name} className="w-8 h-8 rounded-full object-cover border border-white shadow-xs" />
                       <div>
-                        <div className="text-xs font-semibold text-slate-200 group-hover:text-brand-400 transition">
+                        <div className="text-xs font-bold text-pastel-textMain group-hover:text-brand-600 transition">
                           {u.name}
                         </div>
-                        <div className="text-[10px] text-slate-500">@{u.username} • {u.phone}</div>
+                        <div className="text-[10px] text-pastel-textMuted">@{u.username} • {u.phone}</div>
                       </div>
                     </div>
-                    <span className="text-[11px] text-brand-400 font-semibold group-hover:underline">
+                    <span className="text-[11px] text-brand-600 font-bold group-hover:underline">
                       Connect &rarr;
                     </span>
                   </button>
@@ -129,9 +128,9 @@ export const AddContactModal: React.FC<AddContactModalProps> = ({ isOpen, onClos
             </div>
           )}
 
-          <div className="bg-brand-950/30 border border-brand-500/20 p-3 rounded-xl text-[11px] text-slate-300 leading-relaxed">
-            When you connect, both of you maintain private characteristics. Bondfire AI will harmonize
-            your shared interests and manage conversational bridges automatically.
+          <div className="bg-pastel-peach/40 border border-pastel-peachBorder p-3.5 rounded-2xl text-[11px] text-pastel-peachText leading-relaxed">
+            When you connect, both of your private characteristics remain shielded. Bondfire AI harmonizes
+            curated bridges without either party having to break the silence.
           </div>
 
           {/* Footer buttons */}
@@ -139,14 +138,14 @@ export const AddContactModal: React.FC<AddContactModalProps> = ({ isOpen, onClos
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition"
+              className="px-4 py-2 text-xs font-semibold text-pastel-textMuted hover:text-pastel-textMain transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !identifier.trim()}
-              className="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-brand-500/20 active:scale-95"
+              className="px-5 py-2.5 bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-soft hover:shadow-medium active:scale-95"
             >
               {isSubmitting ? 'Connecting...' : 'Send Connection Invite'}
             </button>
