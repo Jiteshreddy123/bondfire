@@ -7,16 +7,19 @@ interface UserSwitcherProps {
 }
 
 const ZOOM_LEVELS = [
+  { label: '90%', value: '0.9' },
   { label: '100%', value: '1.0' },
-  { label: '115%', value: '1.15' },
-  { label: '125%', value: '1.25' },
-  { label: '135%', value: '1.35' }
+  { label: '110%', value: '1.1' },
+  { label: '125%', value: '1.25' }
 ];
 
 export const UserSwitcher: React.FC<UserSwitcherProps> = () => {
   const { users, currentUser, switchUser, resetDemo } = useChat();
   const [currentZoom, setCurrentZoom] = useState<string>(() => {
-    return localStorage.getItem('bondfire_zoom') || '1.25';
+    const saved = localStorage.getItem('bondfire_zoom');
+    // If it was previously stuck on 1.25, reset back to clean 1.0!
+    if (!saved || saved === '1.25') return '1.0';
+    return saved;
   });
 
   useEffect(() => {

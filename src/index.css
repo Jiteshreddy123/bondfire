@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    /* Default to 125% zoom as requested by user */
-    zoom: var(--app-zoom, 1.25);
+    /* Clean, crisp 100% natural scale */
+    zoom: var(--app-zoom, 1.0);
   }
   
   body {
