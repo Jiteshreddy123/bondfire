@@ -11,128 +11,128 @@ if (apiKey) {
   }
 }
 
-// Built-in intelligent curation library tailored to Indian social contexts
+// Built-in intelligent curation library with simple, human, witty & playful Indian banter
 const CURATED_SHARED_TOPICS = [
   {
     matcher: (c1, c2) => (c1.some(x => /coffee|kaapi/i.test(x)) && c2.some(x => /coffee|kaapi/i.test(x))),
-    headline: "☕ The Chikmagalur Single-Estate Revolution",
-    summary: "Artisan roasters across South India are finding that shade-grown Arabica beans from Baba Budangiri extract sweeter jaggery and chocolate notes when brewed at 88°C.",
-    question: "Are you a purist for thick, frothy steel-tumbler filter kaapi, or do you love slow pour-overs on lazy Sunday mornings?",
+    headline: "☕ Honest confession: Are we coffee snobs or just caffeine addicts?",
+    summary: "People pretend they drink fancy coffee for the 'subtle nutty aroma'. Be real: we just need it so we don't accidentally bite someone's head off before 10 AM.",
+    question: "Be totally honest: on a scale of 1 to 'don't even look in my direction', how badly do you need your first cup to act like a normal human?",
     category: "shared",
-    tags: ["Filter Kaapi", "Chikmagalur", "Coffee Culture"],
+    tags: ["Coffee Addicts", "Daily Survival"],
     suggestedReplies: [
-      "Steel-tumbler filter kaapi forever!",
-      "Light roast pour-overs with subtle fruity notes",
-      "I need a strong morning brew just to open my eyes haha"
+      "I run on 10% blood and 90% caffeine honestly 😂",
+      "I pretend to be classy, but I just need the morning kick!",
+      "If anyone talks to me before my coffee, it's over for them."
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /music|coke studio|rahman|song/i.test(x)) && c2.some(x => /music|coke studio|rahman|song/i.test(x))),
-    headline: "🎧 Why 90s A.R. Rahman & Coke Studio Still Hit Differently",
-    summary: "Acoustic researchers noticed that early Rahman productions uniquely blend traditional Carnatic raagas with analog synths, creating a deep sense of late-night nostalgia.",
-    question: "What's the one timeless soundtrack or Coke Studio track you put on when you want the world to just pause?",
+    headline: "🎧 Time to expose your guilty music playlist",
+    summary: "Everyone shows off a fancy, intellectual Spotify Wrapped to friends. But we all know what actually plays at 2 AM when nobody's watching.",
+    question: "What's that one embarrassing or cheesy song you secretly love and blast in your room when you're alone?",
     category: "shared",
-    tags: ["A.R. Rahman", "Coke Studio", "Indie Music"],
+    tags: ["Guilty Pleasures", "Midnight Tunes"],
     suggestedReplies: [
-      "Roja or Dil Se on loop anytime",
-      "Coke Studio Pakistan classics like Chaap Tilak",
-      "Prateek Kuhad and acoustic indie melodies"
+      "Crying to 90s Bollywood sad songs at 2 AM, no regrets!",
+      "Cheesy pop and item songs with terrible lyrics 😂",
+      "Singing A.R. Rahman completely off-key in the shower"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /cinema|film|movie/i.test(x)) && c2.some(x => /cinema|film|movie/i.test(x))),
-    headline: "🎬 The Masterclass of Grounded Indian Cinema",
-    summary: "From classic Mani Ratnam frames to modern Malayalam cinema (like Manjummel Boys & Kumbalangi Nights), audiences are falling in love with realistic, character-driven storytelling.",
-    question: "What's one movie you watched recently that stayed in your thoughts for days after the credits rolled?",
+    headline: "🎬 The 'just one episode' lie we tell ourselves",
+    summary: "It starts with 'I'll sleep early today by 11 PM', and then suddenly it's 3:45 AM, you're deep into random movie trailers, and you have work in 4 hours.",
+    question: "What's the absolute trashiest or most ridiculous movie that you secretly love and will defend with your life?",
     category: "shared",
-    tags: ["Indian Cinema", "Storytelling"],
+    tags: ["Late Night Cinema", "No Regrets"],
     suggestedReplies: [
-      "Kumbalangi Nights was pure poetry",
-      "Mani Ratnam's Iruvar and Nayakan",
-      "Interstellar and Nolan's mind-benders"
+      "Any mindless action movie where physics doesn't exist!",
+      "Cheesy romance movies that make zero sense haha",
+      "I rewatch the same 3 comfort movies every single year"
     ]
   }
 ];
 
-// Option B: Disjoint bridging (introducing one person's world to the other gently)
+// Option B: Disjoint bridging (friendly teasing & playful clash of worlds)
 const CURATED_BRIDGES = [
   {
     matcher: (c1, c2) => (c1.some(x => /coffee|kaapi|tech/i.test(x)) && c2.some(x => /chai|tea|trek|cricket/i.test(x))),
-    headline: "☕ vs 🫖 The Great Debate: Degree Filter Kaapi vs. Tapri Masala Chai",
-    summary: "Both decoction-steeped filter kaapi and slow-simmered adrak-elaichi chai require exact timing and milk emulsification to hit that perfect comforting froth.",
-    question: "If you're at a railway station at 6 AM on a chilly morning, are you grabbing a piping hot kulhad of chai or a tumbler of kaapi?",
+    headline: "☕ vs 🫖 The ultimate friendship test: Kadak Chai or Frothy Kaapi?",
+    summary: "Wars have started over smaller things. Chai people say coffee is bitter burnt water; kaapi purists say tea is just hot sugary milk with leaves.",
+    question: "If you're at a chilly roadside tapri at 6 AM, which one are you ordering without hesitation?",
     category: "bridge",
-    tags: ["Chai vs Kaapi", "Morning Rituals"],
+    tags: ["Chai vs Kaapi", "The Big Debate"],
     suggestedReplies: [
-      "Hot cutting chai with extra adrak, no question!",
-      "Frothy filter kaapi in a brass dabarah",
-      "Depends on the city—Delhi chai, Bangalore kaapi!"
+      "Cutting chai with extra adrak, don't even play with me!",
+      "Steel-tumbler filter kaapi or I'm walking away.",
+      "Honestly? Whichever one comes with hot samosas first 😂"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /cricket|ipl/i.test(x)) && c2.some(x => /tech|board game|strategy/i.test(x))),
-    headline: "🏏 How Data Analytics & Chess Strategy Quietly Reshaped the IPL",
-    summary: "Modern cricket captains now use algorithmic match-ups and field placements inspired by grandmaster chess openings to anticipate batsman strike rates in the death overs.",
-    question: "Do you prefer the tense, slow-burn psychological battle of Test cricket, or the wild unpredictable thrill of a last-over IPL chase?",
+    headline: "🏏 The armchair cricket expert syndrome",
+    summary: "Sitting on the couch in boxers with a bowl of chips, screaming at international athletes: 'Arre what a terrible shot, I would have smashed that for six!'",
+    question: "When a close match is in the last over, are you the calm watcher or the person screaming at the TV screen?",
     category: "bridge",
-    tags: ["Cricket Strategy", "Mind Games"],
+    tags: ["Cricket Fever", "Match Day Chaos"],
     suggestedReplies: [
-      "Nothing beats Day 5 of a thrilling Test match",
-      "Last-ball T20 finishes with everyone screaming",
-      "I just love watching the match with friends and chai"
+      "I scream so loud my neighbors think an emergency happened!",
+      "Full silent tension, holding my breath the whole over",
+      "I'm just there for the snacks and the memes afterwards 😂"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /trek|himalaya/i.test(x)) && c2.some(x => /tech|work|indoor/i.test(x))),
-    headline: "🏔️ Sprints vs. Summits: What Himalayan Treks Teach Us About Life",
-    summary: "Trek leaders say reaching high Himalayan passes like Hampta or Kedarkantha isn't about rushing—it's about finding an unhurried, rhythmic breathing pace that lasts for hours.",
-    question: "If you could disconnect completely and disappear into the mountains or coastal hills for 5 days, where would you head?",
+    headline: "🏔️ Sunday dilemma: Climb a mountain or become a blanket burrito?",
+    summary: "Some wild humans wake up at 5 AM on a Sunday to hike uphill in the cold. Normal people consider walking from bed to the fridge an extreme sport.",
+    question: "Be honest: what does your dream Sunday look like—outdoors exploring, or rotting in bed watching videos?",
     category: "bridge",
-    tags: ["Mountain Escape", "Himalayas"],
+    tags: ["Sunday Vibes", "Burrito Mode"],
     suggestedReplies: [
-      "Old pine forests in Himachal or Uttarakhand",
-      "Western Ghats mist and coffee plantations in Coorg",
-      "Quiet beaches in Gokarna"
+      "Blanket burrito all day with zero human contact please!",
+      "I actually get restless if I don't go outside for a drive/trek",
+      "I make ambitious plans to be active, then sleep till 1 PM 😴"
     ]
   }
 ];
 
-// Option C: Universal dilemmas & warm nostalgic Indian icebreakers
+// Option C: Universal dilemmas & funny nostalgic memories
 const UNIVERSAL_DILEMMAS = [
   {
-    headline: "🚂 The Sleeper-Class Window Seat Nostalgia",
-    summary: "Almost everyone carries a vivid memory of an Indian Railways train journey—the sound of chaiwallahs at dusk, the breeze from the window, and reading novels while stations drift past.",
-    question: "What was the most memorable train journey or road trip you ever took with family or friends?",
+    headline: "🚂 The classic sleeper class train drama",
+    summary: "There's always that one uncle on the lower berth who falls asleep at 7:30 PM and snores like a tractor, and that one family that opens 6 tiffins of parathas at 9 PM.",
+    question: "What's the funniest, most chaotic, or most random thing that ever happened to you on a train journey?",
     category: "universal",
-    tags: ["Indian Railways", "Road Trips", "Nostalgia"],
+    tags: ["Train Memories", "Desi Chaos"],
     suggestedReplies: [
-      "College trip to Goa on the Konkan Railway!",
-      "Overnight train journeys waking up to misty hills",
-      "Spontaneous road trip where we got lost and found great food"
+      "Some uncle stole my lower berth and pretended to be asleep!",
+      "A complete stranger fed me snacks and told me their life story",
+      "Woke up in panic thinking I missed my station at 4 AM 😂"
     ]
   },
   {
-    headline: "🌧️ The Monsoon Chai & Samosa Dilemma",
-    summary: "Meteorologists call it 'petrichor'—the earthy smell of first rain on dry soil. In India, it's an unspoken law to stop everything and grab something warm to snack on.",
-    question: "When it suddenly pours outside in the evening, what's your ultimate comfort food or track?",
+    headline: "🌧️ The sudden monsoon craving trap",
+    summary: "It starts raining for five minutes, and suddenly everyone in the house is possessed by the urge to eat hot pakodas and drink chai.",
+    question: "When it suddenly pours outside in the evening, what's your go-to cheat food that you cannot resist?",
     category: "universal",
-    tags: ["Monsoon Magic", "Comfort Food"],
+    tags: ["Rainy Day Cravings", "Comfort Food"],
     suggestedReplies: [
-      "Crispy onion pakodas with spicy green chutney",
-      "Hot samosas and masala chai with retro Bollywood songs",
-      "Standing in the balcony watching the rain with quiet music"
+      "Piping hot onion pakodas with spicy chutney!",
+      "A steaming plate of Maggi with extra cheese and chilli",
+      "Samosas from the corner shop and a big cup of chai"
     ]
   },
   {
-    headline: "⏳ The Late-Night Canteen / Rooftop Memory",
-    summary: "Psychologists find that the closest lifelong friendships are forged not during big planned events, but during unstructured late-night conversations on balconies and college canteens.",
-    question: "What's one topic or memory from college or school that you and your friends still burst out laughing about?",
+    headline: "🤫 The dumb stuff we used to do that still makes us laugh",
+    summary: "True friendship is basically looking back at all the terrible decisions, bad hair phases, and chaotic lies we told back in school or college and laughing till our stomachs hurt.",
+    question: "What's one stupid, chaotic thing you did years ago that you would totally do again for the fun of it?",
     category: "universal",
-    tags: ["Old Friends", "Unfiltered Memories"],
+    tags: ["Old Shenanigans", "No Regrets"],
     suggestedReplies: [
-      "That one disastrous exam we all somehow cleared",
-      "Hostel room late-night conspiracy theories at 3 AM",
-      "Sneaking out for midnight parathas and chai"
+      "Sneaking out late at night with friends for roadside food",
+      "A ridiculously bad excuse we gave a teacher that actually worked!",
+      "Buying something completely useless just because it looked cool"
     ]
   }
 ];
@@ -149,34 +149,35 @@ export async function generateIcebreaker({ userA, userB, chatHistory = [] }) {
     try {
       const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
       const prompt = `
-You are Bondfire AI, a warm, observant, and respectful conversation bridge for Indian friends.
-Your mission: Help two friends reconnect gently without awkwardness or pressure.
+You are Bondfire AI, a funny, warm, relatable mutual friend breaking the silence between two Indian friends.
+IMPORTANT VOICE & TONE GUIDELINES:
+- Use simple, everyday, human English. NO robotic jargon, NO university-essay phrasing.
+- Be playful, witty, and slightly cheeky ("a little naughty banter"). Friendly teasing is encouraged!
+- Keep it lighthearted and genuinely fun—like friends chatting over chai or a casual WhatsApp banter.
+- Zero pressure: the goal is to make both people smile, chuckle, and reply in 5 seconds.
 
-User A's private traits (DO NOT EXPOSE DIRECTLY):
+User A's private traits (keep confidential):
 ${charsA.map(c => '- ' + c).join('\n')}
 
-User B's private traits (DO NOT EXPOSE DIRECTLY):
+User B's private traits (keep confidential):
 ${charsB.map(c => '- ' + c).join('\n')}
 
-Recent chat history (if any):
+Recent chat history:
 ${chatHistory.slice(-4).map(m => `${m.senderId}: ${m.content}`).join('\n') || 'None'}
 
-Goal:
-1. Determine if they have overlapping passions (e.g. coffee, music, cinema).
-2. If YES: Find a fascinating recent development, culturally resonant fact, or thought-provoking question.
-3. If NO (disjoint interests):
-   - Option B: Create a bridge by gently connecting one person's world to the other (e.g. filter kaapi vs cutting chai, cricket analytics vs tech, mountain trekking vs work sprints).
-   - Option C: Pose a fun, nostalgic Indian universal dilemma (train journeys, monsoon memories, late-night canteen chats).
-4. Tone: Warm, relatable, friendly, culturally natural (Indian English, gentle, zero pressure).
+Rules:
+1. If they have shared interests: find a fun, cheeky, relatable take (e.g. coffee addiction, late-night movie bingeing, music guilty pleasures).
+2. If disjoint (Option B): playful clash of worlds (chai vs coffee, bed burrito vs gym/trekking, sports fanatic vs chilled-out).
+3. Universal (Option C): funny Indian nostalgia (train journeys, rain cravings, dumb college memories).
 
 Respond ONLY with valid JSON in this exact structure:
 {
-  "headline": "Short emoji-prefixed catchy headline",
-  "summary": "1-2 sentences of interesting fact, culturally relatable insight, or trending development",
-  "question": "A friendly, open-ended question that sparks natural dialogue",
+  "headline": "Short emoji-prefixed catchy & cheeky headline",
+  "summary": "1-2 short, funny, relatable sentences that sound like a witty human friend talking",
+  "question": "A simple, teasing, or funny question that's impossible not to answer",
   "category": "shared" | "bridge" | "universal",
   "tags": ["Tag1", "Tag2"],
-  "suggestedReplies": ["Quick reply 1", "Quick reply 2", "Quick reply 3"]
+  "suggestedReplies": ["Cheeky reply 1", "Funny reply 2", "Relatable reply 3"]
 }
 `;
       const result = await model.generateContent(prompt);
@@ -190,11 +191,11 @@ Respond ONLY with valid JSON in this exact structure:
         summary: parsed.summary,
         question: parsed.question,
         category: parsed.category || 'shared',
-        tags: parsed.tags || ['Bondfire AI'],
+        tags: parsed.tags || ['Bondfire Banter'],
         suggestedReplies: parsed.suggestedReplies || [
-          "That's so true!",
-          "I actually have a funny memory about this!",
-          "Haha tell me more!"
+          "Haha so accurate!",
+          "I feel personally attacked by this 😂",
+          "Can't even argue with that!"
         ],
         replaced: false,
         repliedTo: false
