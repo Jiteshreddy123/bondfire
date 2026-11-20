@@ -35,15 +35,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenProfile, onOpenAddContac
   });
 
   return (
-    <aside className="w-80 sm:w-88 md:w-96 bg-pastel-bg border-r border-pastel-border flex flex-col h-full select-none shrink-0">
+    <aside className="w-72 sm:w-80 bg-pastel-bg border-r border-pastel-border flex flex-col h-full select-none shrink-0">
       {/* Top Header */}
-      <div className="p-4 border-b border-pastel-border/80 bg-pastel-canvas/40">
-        <div className="flex items-center justify-between mb-3">
+      <div className="p-3 border-b border-pastel-border/80 bg-pastel-canvas/40">
+        <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <h2 className="font-bold text-sm text-pastel-textMain tracking-tight">
+            <h2 className="font-bold text-xs text-pastel-textMain tracking-tight">
               Connections
             </h2>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder">
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder">
               {filteredConversations.length} Active
             </span>
           </div>
@@ -51,7 +51,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenProfile, onOpenAddContac
           <button
             onClick={onOpenAddContact}
             title="Add New Connection"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-brand-50 hover:text-brand-600 text-pastel-textMuted border border-pastel-border transition shadow-soft active:scale-95 text-xs font-semibold"
+            className="flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-brand-50 hover:text-brand-600 text-pastel-textMuted border border-pastel-border transition shadow-soft active:scale-95 text-xs font-semibold"
           >
             <UserPlus className="w-3.5 h-3.5 text-brand-500" />
             <span>Connect</span>
@@ -60,19 +60,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenProfile, onOpenAddContac
 
         {/* Search Bar */}
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-3 top-2.5 text-pastel-textLight" />
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-pastel-textLight" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search friends or contacts..."
-            className="w-full bg-white border border-pastel-border rounded-xl pl-9 pr-3.5 py-2 text-xs text-pastel-textMain placeholder:text-pastel-textLight focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition shadow-soft"
+            className="w-full bg-white border border-pastel-border rounded-xl pl-8 pr-3 py-1.5 text-xs text-pastel-textMain placeholder:text-pastel-textLight focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-200 transition shadow-soft"
           />
         </div>
       </div>
 
       {/* Conversations List */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-2">
+      <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
         {filteredConversations.length === 0 ? (
           <div className="p-6 text-center text-xs text-pastel-textMuted">
             No connections found. Click "+ Connect" above to invite someone!
@@ -88,10 +88,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenProfile, onOpenAddContac
               <div
                 key={conv.id}
                 onClick={() => selectConversation(conv.id)}
-                className={`p-3.5 rounded-2xl cursor-pointer transition-all duration-200 flex items-start gap-3 relative group ${
+                className={`p-2.5 rounded-xl cursor-pointer transition-all duration-150 flex items-start gap-2.5 relative group ${
                   isSelected
-                    ? 'bg-white border-2 border-brand-400/80 shadow-medium ring-2 ring-brand-100'
-                    : 'bg-white/70 hover:bg-white border border-pastel-border/70 hover:border-pastel-border shadow-soft'
+                    ? 'bg-white border border-brand-400 shadow-soft ring-1 ring-brand-100'
+                    : 'bg-white/70 hover:bg-white border border-pastel-border/60 hover:border-pastel-border shadow-soft'
                 }`}
               >
                 {/* Avatar with soft status ring */}
@@ -99,9 +99,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenProfile, onOpenAddContac
                   <img
                     src={other?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
                     alt={other?.name || 'Contact'}
-                    className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-soft"
+                    className="w-10 h-10 rounded-full object-cover border border-white shadow-soft"
                   />
-                  <div className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" />
+                  <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
                 </div>
 
                 {/* Details */}
@@ -116,7 +116,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenProfile, onOpenAddContac
                   </div>
 
                   {/* Message Preview */}
-                  <div className="text-[11px] text-pastel-textMuted truncate mb-2 flex items-center gap-1 font-normal">
+                  <div className="text-[11px] text-pastel-textMuted truncate mb-1.5 flex items-center gap-1 font-normal">
                     {lastMsg?.type === 'icebreaker' ? (
                       <span className="text-pastel-peachText font-medium flex items-center gap-1">
                         <Flame className="w-3 h-3 text-brand-500 shrink-0" />

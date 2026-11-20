@@ -4,7 +4,9 @@
 
 @layer base {
   html {
-    font-size: 15px; /* Clean, perfectly proportioned base font scale matching the screenshot */
+    font-size: 14px; /* Crisp, compact, modern scale (WhatsApp/Telegram Web standard) */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   
   body {
