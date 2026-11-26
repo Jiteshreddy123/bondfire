@@ -4,7 +4,8 @@
 
 @layer base {
   html {
-    font-size: 14px; /* Crisp, compact, modern scale (WhatsApp/Telegram Web standard) */
+    /* Generously sized, clear, and comfortable to read */
+    font-size: 18px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -18,8 +19,8 @@
 
 /* Custom Soothing Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -27,7 +28,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(168, 161, 153, 0.35);
+  background: rgba(168, 161, 153, 0.4);
   border-radius: 9999px;
 }
 

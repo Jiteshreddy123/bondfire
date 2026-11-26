@@ -11,128 +11,128 @@ if (apiKey) {
   }
 }
 
-// Built-in intelligent curation library with simple, human, witty & playful Indian banter
+// Built-in intelligent curation library: short, natural, human & clean (no emoji clutter)
 const CURATED_SHARED_TOPICS = [
   {
     matcher: (c1, c2) => (c1.some(x => /coffee|kaapi/i.test(x)) && c2.some(x => /coffee|kaapi/i.test(x))),
-    headline: "☕ Honest confession: Are we coffee snobs or just caffeine addicts?",
-    summary: "People pretend they drink fancy coffee for the 'subtle nutty aroma'. Be real: we just need it so we don't accidentally bite someone's head off before 10 AM.",
-    question: "Be totally honest: on a scale of 1 to 'don't even look in my direction', how badly do you need your first cup to act like a normal human?",
+    headline: "Quick question: Coffee addict or casual drinker?",
+    summary: "Most people say they drink it for the taste, but really it is just morning survival.",
+    question: "How many cups do you actually need in a day to function normally?",
     category: "shared",
-    tags: ["Coffee Addicts", "Daily Survival"],
+    tags: ["Coffee", "Daily Routine"],
     suggestedReplies: [
-      "I run on 10% blood and 90% caffeine honestly 😂",
-      "I pretend to be classy, but I just need the morning kick!",
-      "If anyone talks to me before my coffee, it's over for them."
+      "At least two cups, no question",
+      "Just one strong morning cup is enough",
+      "I can survive without it honestly"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /music|coke studio|rahman|song/i.test(x)) && c2.some(x => /music|coke studio|rahman|song/i.test(x))),
-    headline: "🎧 Time to expose your guilty music playlist",
-    summary: "Everyone shows off a fancy, intellectual Spotify Wrapped to friends. But we all know what actually plays at 2 AM when nobody's watching.",
-    question: "What's that one embarrassing or cheesy song you secretly love and blast in your room when you're alone?",
+    headline: "What is currently on repeat for you?",
+    summary: "Everyone has that one song they keep replaying until they get completely tired of it.",
+    question: "What track or artist have you been listening to the most this week?",
     category: "shared",
-    tags: ["Guilty Pleasures", "Midnight Tunes"],
+    tags: ["Music", "Current Favorites"],
     suggestedReplies: [
-      "Crying to 90s Bollywood sad songs at 2 AM, no regrets!",
-      "Cheesy pop and item songs with terrible lyrics 😂",
-      "Singing A.R. Rahman completely off-key in the shower"
+      "Mostly acoustic indie tracks",
+      "Old Rahman melodies on loop",
+      "Whatever random playlist Spotify throws at me"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /cinema|film|movie/i.test(x)) && c2.some(x => /cinema|film|movie/i.test(x))),
-    headline: "🎬 The 'just one episode' lie we tell ourselves",
-    summary: "It starts with 'I'll sleep early today by 11 PM', and then suddenly it's 3:45 AM, you're deep into random movie trailers, and you have work in 4 hours.",
-    question: "What's the absolute trashiest or most ridiculous movie that you secretly love and will defend with your life?",
+    headline: "Watched anything good lately?",
+    summary: "Finding something genuinely worth watching these days takes longer than actually watching it.",
+    question: "Seen any movie or show recently that was actually worth your time?",
     category: "shared",
-    tags: ["Late Night Cinema", "No Regrets"],
+    tags: ["Movies", "Watchlist"],
     suggestedReplies: [
-      "Any mindless action movie where physics doesn't exist!",
-      "Cheesy romance movies that make zero sense haha",
-      "I rewatch the same 3 comfort movies every single year"
+      "Rewatched an old comfort favorite",
+      "Found a solid thriller recently",
+      "Nothing long, just random videos lately"
     ]
   }
 ];
 
-// Option B: Disjoint bridging (friendly teasing & playful clash of worlds)
+// Option B: Disjoint bridging (natural, short curiosity bridge)
 const CURATED_BRIDGES = [
   {
     matcher: (c1, c2) => (c1.some(x => /coffee|kaapi|tech/i.test(x)) && c2.some(x => /chai|tea|trek|cricket/i.test(x))),
-    headline: "☕ vs 🫖 The ultimate friendship test: Kadak Chai or Frothy Kaapi?",
-    summary: "Wars have started over smaller things. Chai people say coffee is bitter burnt water; kaapi purists say tea is just hot sugary milk with leaves.",
-    question: "If you're at a chilly roadside tapri at 6 AM, which one are you ordering without hesitation?",
+    headline: "Chai or filter coffee?",
+    summary: "People usually have a very strong side on this one.",
+    question: "If you had to pick one for your everyday morning, which one are you choosing?",
     category: "bridge",
-    tags: ["Chai vs Kaapi", "The Big Debate"],
+    tags: ["Chai vs Coffee", "Preferences"],
     suggestedReplies: [
-      "Cutting chai with extra adrak, don't even play with me!",
-      "Steel-tumbler filter kaapi or I'm walking away.",
-      "Honestly? Whichever one comes with hot samosas first 😂"
+      "Strong ginger chai every single day",
+      "Proper filter coffee, nothing else comes close",
+      "Honestly fine with either"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /cricket|ipl/i.test(x)) && c2.some(x => /tech|board game|strategy/i.test(x))),
-    headline: "🏏 The armchair cricket expert syndrome",
-    summary: "Sitting on the couch in boxers with a bowl of chips, screaming at international athletes: 'Arre what a terrible shot, I would have smashed that for six!'",
-    question: "When a close match is in the last over, are you the calm watcher or the person screaming at the TV screen?",
+    headline: "Do you follow matches closely or just check scores?",
+    summary: "Some people watch every single ball, while others just check the score in the last few overs.",
+    question: "Are you glued to the screen during close games, or do you just check updates occasionally?",
     category: "bridge",
-    tags: ["Cricket Fever", "Match Day Chaos"],
+    tags: ["Sports", "Watch Habits"],
     suggestedReplies: [
-      "I scream so loud my neighbors think an emergency happened!",
-      "Full silent tension, holding my breath the whole over",
-      "I'm just there for the snacks and the memes afterwards 😂"
+      "I watch the whole game if it is a close match",
+      "Just check the final overs usually",
+      "Only watch when friends are around"
     ]
   },
   {
     matcher: (c1, c2) => (c1.some(x => /trek|himalaya/i.test(x)) && c2.some(x => /tech|work|indoor/i.test(x))),
-    headline: "🏔️ Sunday dilemma: Climb a mountain or become a blanket burrito?",
-    summary: "Some wild humans wake up at 5 AM on a Sunday to hike uphill in the cold. Normal people consider walking from bed to the fridge an extreme sport.",
-    question: "Be honest: what does your dream Sunday look like—outdoors exploring, or rotting in bed watching videos?",
+    headline: "Weekend plans: Out exploring or staying home?",
+    summary: "Some weekends you want to get out of the city, and other weekends you just want zero plans.",
+    question: "How do your ideal weekends usually look—heading out or staying in and resting?",
     category: "bridge",
-    tags: ["Sunday Vibes", "Burrito Mode"],
+    tags: ["Weekends", "Downtime"],
     suggestedReplies: [
-      "Blanket burrito all day with zero human contact please!",
-      "I actually get restless if I don't go outside for a drive/trek",
-      "I make ambitious plans to be active, then sleep till 1 PM 😴"
+      "Staying home and catching up on sleep",
+      "Heading out for a drive or meeting friends",
+      "Usually a mix of both"
     ]
   }
 ];
 
-// Option C: Universal dilemmas & funny nostalgic memories
+// Option C: Universal dilemmas & natural conversations
 const UNIVERSAL_DILEMMAS = [
   {
-    headline: "🚂 The classic sleeper class train drama",
-    summary: "There's always that one uncle on the lower berth who falls asleep at 7:30 PM and snores like a tractor, and that one family that opens 6 tiffins of parathas at 9 PM.",
-    question: "What's the funniest, most chaotic, or most random thing that ever happened to you on a train journey?",
+    headline: "Best spot in town for quick food?",
+    summary: "Everyone has that one small, reliable place they swear by when they don't want to cook.",
+    question: "What is your go-to place when you just want good comfort food without overthinking?",
     category: "universal",
-    tags: ["Train Memories", "Desi Chaos"],
+    tags: ["Food", "Local Spots"],
     suggestedReplies: [
-      "Some uncle stole my lower berth and pretended to be asleep!",
-      "A complete stranger fed me snacks and told me their life story",
-      "Woke up in panic thinking I missed my station at 4 AM 😂"
+      "A quiet local spot down the street",
+      "A regular cafe nearby",
+      "Whatever gets delivered fastest"
     ]
   },
   {
-    headline: "🌧️ The sudden monsoon craving trap",
-    summary: "It starts raining for five minutes, and suddenly everyone in the house is possessed by the urge to eat hot pakodas and drink chai.",
-    question: "When it suddenly pours outside in the evening, what's your go-to cheat food that you cannot resist?",
+    headline: "Spontaneous trips vs planned itineraries?",
+    summary: "Some people plan every hour of a trip, and others just book a ticket and figure it out on arrival.",
+    question: "Which travel style do you lean towards more—planned or completely spontaneous?",
     category: "universal",
-    tags: ["Rainy Day Cravings", "Comfort Food"],
+    tags: ["Travel", "Habits"],
     suggestedReplies: [
-      "Piping hot onion pakodas with spicy chutney!",
-      "A steaming plate of Maggi with extra cheese and chilli",
-      "Samosas from the corner shop and a big cup of chai"
+      "Spontaneous, best things happen unplanned",
+      "Need a basic plan so there is no stress",
+      "As long as the stay is good, anything works"
     ]
   },
   {
-    headline: "🤫 The dumb stuff we used to do that still makes us laugh",
-    summary: "True friendship is basically looking back at all the terrible decisions, bad hair phases, and chaotic lies we told back in school or college and laughing till our stomachs hurt.",
-    question: "What's one stupid, chaotic thing you did years ago that you would totally do again for the fun of it?",
+    headline: "Old friends catch-up",
+    summary: "It is funny how you can not talk to someone for months, but when you do, it feels like no time passed.",
+    question: "How has your week been going so far? Busy or manageable?",
     category: "universal",
-    tags: ["Old Shenanigans", "No Regrets"],
+    tags: ["Catch Up", "Life Update"],
     suggestedReplies: [
-      "Sneaking out late at night with friends for roadside food",
-      "A ridiculously bad excuse we gave a teacher that actually worked!",
-      "Buying something completely useless just because it looked cool"
+      "Pretty hectic with work lately",
+      "Fairly relaxed this week actually",
+      "Just moving along, the usual routine"
     ]
   }
 ];
@@ -149,35 +149,32 @@ export async function generateIcebreaker({ userA, userB, chatHistory = [] }) {
     try {
       const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
       const prompt = `
-You are Bondfire AI, a funny, warm, relatable mutual friend breaking the silence between two Indian friends.
-IMPORTANT VOICE & TONE GUIDELINES:
-- Use simple, everyday, human English. NO robotic jargon, NO university-essay phrasing.
-- Be playful, witty, and slightly cheeky ("a little naughty banter"). Friendly teasing is encouraged!
-- Keep it lighthearted and genuinely fun—like friends chatting over chai or a casual WhatsApp banter.
-- Zero pressure: the goal is to make both people smile, chuckle, and reply in 5 seconds.
+You are Bondfire AI, a natural, low-pressure conversation starter between two friends.
+STRICT STYLE GUIDELINES:
+- Keep the text SHORT, SIMPLE, and NATURAL.
+- Do NOT use multiple emojis. Avoid emoji spam completely (0 to max 1 simple emoji).
+- Speak like a normal, down-to-earth human friend—warm, simple English, no essay writing, no forced jokes.
+- Headline should be 1 short sentence or question (under 8 words).
+- Summary should be 1 brief natural sentence.
+- Question should be 1 easy, direct question that is simple to answer.
 
-User A's private traits (keep confidential):
+User A's private traits:
 ${charsA.map(c => '- ' + c).join('\n')}
 
-User B's private traits (keep confidential):
+User B's private traits:
 ${charsB.map(c => '- ' + c).join('\n')}
 
-Recent chat history:
+Recent chat:
 ${chatHistory.slice(-4).map(m => `${m.senderId}: ${m.content}`).join('\n') || 'None'}
-
-Rules:
-1. If they have shared interests: find a fun, cheeky, relatable take (e.g. coffee addiction, late-night movie bingeing, music guilty pleasures).
-2. If disjoint (Option B): playful clash of worlds (chai vs coffee, bed burrito vs gym/trekking, sports fanatic vs chilled-out).
-3. Universal (Option C): funny Indian nostalgia (train journeys, rain cravings, dumb college memories).
 
 Respond ONLY with valid JSON in this exact structure:
 {
-  "headline": "Short emoji-prefixed catchy & cheeky headline",
-  "summary": "1-2 short, funny, relatable sentences that sound like a witty human friend talking",
-  "question": "A simple, teasing, or funny question that's impossible not to answer",
+  "headline": "Short clean headline without emoji spam",
+  "summary": "1 brief natural sentence",
+  "question": "1 simple, easy question",
   "category": "shared" | "bridge" | "universal",
   "tags": ["Tag1", "Tag2"],
-  "suggestedReplies": ["Cheeky reply 1", "Funny reply 2", "Relatable reply 3"]
+  "suggestedReplies": ["Short reply 1", "Short reply 2", "Short reply 3"]
 }
 `;
       const result = await model.generateContent(prompt);
@@ -191,11 +188,11 @@ Respond ONLY with valid JSON in this exact structure:
         summary: parsed.summary,
         question: parsed.question,
         category: parsed.category || 'shared',
-        tags: parsed.tags || ['Bondfire Banter'],
+        tags: parsed.tags || ['Bondfire'],
         suggestedReplies: parsed.suggestedReplies || [
-          "Haha so accurate!",
-          "I feel personally attacked by this 😂",
-          "Can't even argue with that!"
+          "Pretty much agree with that",
+          "A bit different for me actually",
+          "Tell me your take on it"
         ],
         replaced: false,
         repliedTo: false

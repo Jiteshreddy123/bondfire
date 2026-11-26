@@ -95,47 +95,47 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
   return (
     <div className="flex-1 bg-pastel-bg flex flex-col h-full relative overflow-hidden">
       {/* Top Conversation Header */}
-      <div className="px-4 py-2.5 bg-white/80 backdrop-blur-md border-b border-pastel-border flex items-center justify-between z-10 shadow-soft">
+      <div className="px-5 py-3 bg-white/80 backdrop-blur-md border-b border-pastel-border flex items-center justify-between z-10 shadow-soft">
         {/* Contact Info */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <div className="relative">
             <img
               src={otherUser?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
               alt={otherUser?.name || 'Contact'}
-              className="w-9 h-9 rounded-full object-cover border-2 border-white shadow-soft"
+              className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-soft"
             />
-            <div className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" />
+            <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
           </div>
 
           <div>
-            <div className="flex items-center gap-1.5">
-              <h2 className="font-bold text-xs sm:text-sm text-pastel-textMain">
+            <div className="flex items-center gap-2">
+              <h2 className="font-bold text-sm sm:text-base text-pastel-textMain">
                 {otherUser?.name || 'Contact'}
               </h2>
-              <span className="text-[10px] text-pastel-textMuted bg-pastel-canvas px-1.5 py-0.2 rounded-full border border-pastel-border font-medium">
+              <span className="text-xs text-pastel-textMuted bg-pastel-canvas px-2 py-0.5 rounded-full border border-pastel-border font-medium">
                 @{otherUser?.username || 'user'}
               </span>
             </div>
-            <div className="text-[10px] sm:text-[11px] text-pastel-textMuted mt-0.2 truncate max-w-xs">
+            <div className="text-xs text-pastel-textMuted mt-0.5 truncate max-w-sm">
               {otherUser?.bio || 'Connected on Bondfire'}
             </div>
           </div>
         </div>
 
         {/* Action Controls & Simulator Bar */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {/* Cadence button */}
           <button
             onClick={onOpenCadence}
             title="Configure Cadence"
-            className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-lg bg-pastel-peach/70 hover:bg-pastel-peach border border-pastel-peachBorder text-xs font-semibold text-pastel-peachText transition shadow-xs"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-peach/70 hover:bg-pastel-peach border border-pastel-peachBorder text-xs font-semibold text-pastel-peachText transition shadow-xs"
           >
-            <Calendar className="w-3.5 h-3.5 text-brand-500" />
+            <Calendar className="w-4 h-4 text-brand-500" />
             <span>Cadence: Every {activeConversation.cadenceDays}d</span>
             {activeConversation.cadenceAgreed ? (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
             ) : (
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
             )}
           </button>
 
@@ -143,9 +143,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
           <button
             onClick={() => clearChat()}
             title="Clear Chat Messages"
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 hover:text-red-600 border border-pastel-border text-xs font-semibold text-pastel-textMuted transition active:scale-95 shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 hover:text-red-600 border border-pastel-border text-xs font-semibold text-pastel-textMuted transition active:scale-95 shadow-xs"
           >
-            <RotateCcw className="w-3 h-3" />
+            <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Clear Chat</span>
           </button>
 
@@ -154,23 +154,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
             onClick={handleManualSpark}
             disabled={isSparking}
             title="Spark an instant AI icebreaker bridge"
-            className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-white text-xs font-bold transition shadow-soft hover:shadow-medium active:scale-95"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-white text-xs font-bold transition shadow-soft hover:shadow-medium active:scale-95"
           >
-            <Flame className={`w-3.5 h-3.5 ${isSparking ? 'animate-spin' : 'animate-flame-pulse'}`} />
+            <Flame className={`w-4 h-4 ${isSparking ? 'animate-spin' : 'animate-flame-pulse'}`} />
             <span>{isSparking ? 'Synthesizing...' : 'Spark Bridge'}</span>
           </button>
         </div>
       </div>
 
       {/* Messages Stream */}
-      <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2.5">
         {/* Soft Connection Banner */}
-        <div className="max-w-md mx-auto my-1.5 p-3 rounded-xl bg-white/90 border border-brand-200/80 text-center shadow-soft">
-          <div className="flex items-center justify-center gap-1 text-xs text-brand-600 font-bold mb-0.5">
-            <Shield className="w-3.5 h-3.5 text-brand-500" />
+        <div className="max-w-md mx-auto my-2 p-3.5 rounded-2xl bg-white/90 border border-brand-200/80 text-center shadow-soft">
+          <div className="flex items-center justify-center gap-1.5 text-xs text-brand-600 font-bold mb-1">
+            <Shield className="w-4 h-4 text-brand-500" />
             Shame-Free Peace of Mind
           </div>
-          <p className="text-[11px] text-pastel-textMuted leading-relaxed">
+          <p className="text-xs text-pastel-textMuted leading-relaxed">
             Neither of you needs to stress over breaking the ice. If conversation pauses for{' '}
             <strong className="text-pastel-textMain">{activeConversation.cadenceDays} days</strong>, Bondfire AI
             will softly rekindle things with a fresh bridge.
@@ -199,25 +199,25 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
           return (
             <div
               key={msg.id || index}
-              className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} my-0.5 group animate-fade-in`}
+              className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1 group animate-fade-in`}
             >
               <div
-                className={`max-w-[80%] sm:max-w-md rounded-xl px-3.5 py-2 shadow-soft transition ${
+                className={`max-w-[78%] sm:max-w-lg rounded-2xl px-4 py-2.5 shadow-soft transition ${
                   isMe
                     ? 'bg-gradient-to-r from-brand-500 to-amber-500 text-white rounded-br-xs'
                     : 'bg-white border border-pastel-border text-pastel-textMain rounded-bl-xs'
                 }`}
               >
-                <p className="text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">
+                <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap break-words">
                   {msg.content}
                 </p>
                 <div
-                  className={`flex items-center gap-1 justify-end mt-0.5 text-[10px] ${
+                  className={`flex items-center gap-1 justify-end mt-1 text-xs ${
                     isMe ? 'text-amber-100' : 'text-pastel-textLight'
                   }`}
                 >
                   <span>{formattedTime}</span>
-                  {isMe && <CheckCheck className="w-3 h-3 text-white" />}
+                  {isMe && <CheckCheck className="w-3.5 h-3.5 text-white" />}
                 </div>
               </div>
             </div>
@@ -240,22 +240,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
       </div>
 
       {/* Input Toolbar */}
-      <div className="p-2.5 sm:p-3 bg-white/90 backdrop-blur-md border-t border-pastel-border shadow-soft">
-        <form onSubmit={handleSend} className="flex items-center gap-2 max-w-4xl mx-auto">
+      <div className="p-3 sm:p-4 bg-white/90 backdrop-blur-md border-t border-pastel-border shadow-soft">
+        <form onSubmit={handleSend} className="flex items-center gap-2.5 max-w-4xl mx-auto">
           <input
             type="text"
             value={inputText}
             onChange={handleInputChange}
             placeholder={`Message ${otherUser?.name || 'friend'}...`}
-            className="flex-1 bg-pastel-canvas/50 border border-pastel-border rounded-xl px-3.5 py-2 text-xs sm:text-sm text-pastel-textMain placeholder:text-pastel-textLight focus:bg-white focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-200 transition shadow-inner"
+            className="flex-1 bg-pastel-canvas/50 border border-pastel-border rounded-xl px-4 py-3 text-sm sm:text-base text-pastel-textMain placeholder:text-pastel-textLight focus:bg-white focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition shadow-inner"
           />
 
           <button
             type="submit"
             disabled={!inputText.trim()}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 disabled:opacity-40 text-white font-bold transition flex items-center justify-center shadow-soft hover:shadow-medium active:scale-95 shrink-0"
+            className="px-4 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 disabled:opacity-40 text-white font-bold transition flex items-center justify-center shadow-soft hover:shadow-medium active:scale-95 shrink-0"
           >
-            <Send className="w-3.5 h-3.5" />
+            <Send className="w-4 h-4" />
           </button>
         </form>
       </div>
