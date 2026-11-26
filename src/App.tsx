@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChatProvider, useChat } from './context/ChatContext';
+import { LandingPage } from './components/LandingPage';
 import { UserSwitcher } from './components/UserSwitcher';
 import { Sidebar } from './components/Sidebar';
 import { ChatWindow } from './components/ChatWindow';
@@ -10,9 +11,15 @@ import { Flame } from 'lucide-react';
 
 const MainApp: React.FC = () => {
   const { isLoading } = useChat();
+  const [currentView, setCurrentView] = useState<'landing' | 'app'>('landing');
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isCadenceOpen, setIsCadenceOpen] = useState(false);
   const [isAddContactOpen, setIsAddContactOpen] = useState(false);
+
+  // If on landing page, display the landing page
+  if (currentView === 'landing') {
+    return <LandingPage onEnterApp={() => setCurrentView('app')} />;
+  }
 
   if (isLoading) {
     return (
@@ -29,9 +36,12 @@ const MainApp: React.FC = () => {
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-pastel-bg text-pastel-textMain overflow-hidden select-none">
-      {/* Top Bar with Demo Persona Switcher & Zoom Controls */}
-      <UserSwitcher onOpenProfile={() => setIsProfileOpen(true)} />
+    <div className="h-screen w-screen flex flex-col bg-pastel-bg text-pastel-textMain overflow-hidden select-none animate-fade-in">
+      {/* Top Bar with Demo Persona Switcher & Back to Landing */}
+      <UserSwitcher
+        onOpenProfile={() => setIsProfileOpen(true)}
+        onBackToLanding={() => setCurrentView('landing')}
+      />
 
       {/* Main Chat Layout */}
       <div className="flex-1 flex overflow-hidden">

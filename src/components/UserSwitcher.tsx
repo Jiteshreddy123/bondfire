@@ -4,9 +4,10 @@ import { useChat } from '../context/ChatContext';
 
 interface UserSwitcherProps {
   onOpenProfile: () => void;
+  onBackToLanding?: () => void;
 }
 
-export const UserSwitcher: React.FC<UserSwitcherProps> = () => {
+export const UserSwitcher: React.FC<UserSwitcherProps> = ({ onBackToLanding }) => {
   const { users, currentUser, switchUser, resetDemo } = useChat();
 
   // Clear any residual zoom override from previous attempts
@@ -18,18 +19,22 @@ export const UserSwitcher: React.FC<UserSwitcherProps> = () => {
 
   return (
     <header className="bg-pastel-canvas/90 backdrop-blur-md border-b border-pastel-border px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
-      {/* Brand & Tagline */}
-      <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-500 to-amber-400 flex items-center justify-center shadow-sm">
+      {/* Brand & Tagline (Clickable to return to Landing Page) */}
+      <div
+        onClick={onBackToLanding}
+        className="flex items-center gap-2.5 cursor-pointer hover:opacity-85 transition group"
+        title="Return to Landing Page"
+      >
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-500 to-amber-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
           <Flame className="w-4.5 h-4.5 text-white animate-flame-pulse" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-['Outfit'] font-extrabold text-pastel-textMain text-base tracking-tight">
+            <span className="font-['Outfit'] font-extrabold text-pastel-textMain text-base tracking-tight group-hover:text-brand-600 transition">
               Bondfire
             </span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder">
-              Pastel Harmony
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder">
+              Web App
             </span>
           </div>
         </div>
