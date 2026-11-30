@@ -1,5 +1,8 @@
 # 🔥 Bondfire
 
+> [!IMPORTANT]
+> ### 🏷️ Off Campus Code: `Z6PVB8`
+
 <p align="center">
   <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&auto=format&fit=crop&q=80" alt="Bondfire Banner" width="100%" style="border-radius: 12px; max-height: 380px; object-fit: cover;" />
 </p>
@@ -9,6 +12,7 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Off%20Campus%20Code-Z6PVB8-8A2BE2?style=for-the-badge&logo=codeforces&logoColor=white" alt="Off Campus Code: Z6PVB8" />
   <a href="https://bondfire-app.embarko.app"><img src="https://img.shields.io/badge/Live%20Demo-bondfire--app.embarko.app-orange?style=for-the-badge&logo=rocket" alt="Live Demo" /></a>
   <a href="https://github.com/Jiteshreddy123/bondfire"><img src="https://img.shields.io/badge/GitHub-Repository-blue?style=for-the-badge&logo=github" alt="GitHub Repo" /></a>
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18" />
