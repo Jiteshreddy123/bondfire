@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { io, Socket } from 'socket.io-client';
 import confetti from 'canvas-confetti';
 import { User, Conversation, Message } from '../types';
+import { clientStore } from '../services/clientStore';
 
 interface ChatContextType {
   currentUser: User | null;
@@ -37,16 +38,22 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [typingUsers, setTypingUsers] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Initialize Socket connection
+  // Initialize Socket connection (gracefully degrades if server not running)
   useEffect(() => {
-    const s = io(window.location.origin, {
-      path: '/socket.io',
-      reconnectionAttempts: 5
-    });
-    setSocket(s);
+    let s: Socket | null = null;
+    try {
+      s = io(window.location.origin, {
+        path: '/socket.io',
+        reconnectionAttempts: 2,
+        timeout: 3000
+      });
+      setSocket(s);
+    } catch {
+      // Ignored in static mode
+    }
 
     return () => {
-      s.disconnect();
+      s?.disconnect();
     };
   }, []);
 
@@ -54,12 +61,17 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const fetchUsers = useCallback(async (currentId?: string) => {
     try {
       const res = await fetch(`/api/users${currentId ? `?currentUserId=${currentId}` : ''}`);
+      if (!res.ok) throw new Error('API unavailable');
       const data = await res.json();
-      setUsers(data.users || []);
-      return data.users || [];
-    } catch (err) {
-      console.error('Failed to fetch users:', err);
-      return [];
+      if (Array.isArray(data.users) && data.users.length > 0) {
+        setUsers(data.users);
+        return data.users;
+      }
+      throw new Error('No users');
+    } catch {
+      const fallback = clientStore.getUsers(currentId);
+      setUsers(fallback);
+      return fallback;
     }
   }, []);
 
@@ -67,12 +79,17 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const fetchConversations = useCallback(async (userId: string) => {
     try {
       const res = await fetch(`/api/conversations?userId=${userId}`);
+      if (!res.ok) throw new Error('API unavailable');
       const data = await res.json();
-      setConversations(data.conversations || []);
-      return data.conversations || [];
-    } catch (err) {
-      console.error('Failed to fetch conversations:', err);
-      return [];
+      if (Array.isArray(data.conversations)) {
+        setConversations(data.conversations);
+        return data.conversations;
+      }
+      throw new Error('No conversations');
+    } catch {
+      const fallback = clientStore.getConversations(userId);
+      setConversations(fallback);
+      return fallback;
     }
   }, []);
 
@@ -80,10 +97,16 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const fetchMessages = useCallback(async (convId: string) => {
     try {
       const res = await fetch(`/api/conversations/${convId}/messages`);
+      if (!res.ok) throw new Error('API unavailable');
       const data = await res.json();
-      setMessages(data.messages || []);
-    } catch (err) {
-      console.error('Failed to fetch messages:', err);
+      if (Array.isArray(data.messages)) {
+        setMessages(data.messages);
+        return;
+      }
+      throw new Error('No messages');
+    } catch {
+      const fallback = clientStore.getMessages(convId);
+      setMessages(fallback);
     }
   }, []);
 
@@ -93,7 +116,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsLoading(true);
       const allUsers = await fetchUsers();
       if (allUsers.length > 0) {
-        const defaultUser = allUsers[0]; // Alex
+        const defaultUser = allUsers[0];
         setCurrentUser(defaultUser);
         const convs = await fetchConversations(defaultUser.id);
         if (convs.length > 0) {
@@ -107,13 +130,17 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Handle active conversation change
   useEffect(() => {
-    if (!activeConversationId || !socket) return;
+    if (!activeConversationId) return;
 
-    socket.emit('join_conversation', activeConversationId);
+    if (socket?.connected) {
+      socket.emit('join_conversation', activeConversationId);
+    }
     fetchMessages(activeConversationId);
 
     return () => {
-      socket.emit('leave_conversation', activeConversationId);
+      if (socket?.connected) {
+        socket.emit('leave_conversation', activeConversationId);
+      }
     };
   }, [activeConversationId, socket, fetchMessages]);
 
@@ -124,7 +151,6 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const handleMessageReceived = (msg: Message) => {
       if (msg.conversationId === activeConversationId) {
         setMessages(prev => {
-          // If this is an icebreaker that replaces an old one, update state accordingly
           if (msg.type === 'icebreaker') {
             confetti({
               particleCount: 40,
@@ -196,16 +222,27 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, [socket, currentUser, activeConversationId, fetchConversations, fetchMessages]);
 
-  // Switch active user (e.g., Alex <-> Samira <-> Marcus)
+  // Switch active user
   const switchUser = async (userId: string) => {
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/users/${userId}`);
-      const data = await res.json();
-      if (data.user) {
-        setCurrentUser(data.user);
-        await fetchUsers(data.user.id);
-        const convs = await fetchConversations(data.user.id);
+      let targetUser: User | null = null;
+      try {
+        const res = await fetch(`/api/users/${userId}`);
+        if (res.ok) {
+          const data = await res.json();
+          targetUser = data.user || null;
+        }
+      } catch {}
+
+      if (!targetUser) {
+        targetUser = clientStore.getUser(userId) || null;
+      }
+
+      if (targetUser) {
+        setCurrentUser(targetUser);
+        await fetchUsers(targetUser.id);
+        const convs = await fetchConversations(targetUser.id);
         if (convs.length > 0) {
           setActiveConversationId(convs[0].id);
           await fetchMessages(convs[0].id);
@@ -227,6 +264,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Send human message
   const sendMessage = async (content: string) => {
     if (!currentUser || !activeConversationId || !content.trim()) return;
+    const text = content.trim();
 
     try {
       const res = await fetch(`/api/conversations/${activeConversationId}/messages`, {
@@ -234,22 +272,33 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           senderId: currentUser.id,
-          content: content.trim()
+          content: text
         })
       });
-      const data = await res.json();
-      if (data.message) {
-        // If an icebreaker was replied to, celebrate!
-        confetti({
-          particleCount: 50,
-          spread: 70,
-          origin: { y: 0.8 },
-          colors: ['#22c55e', '#f97316', '#3b82f6']
-        });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.message) {
+          confetti({
+            particleCount: 50,
+            spread: 70,
+            origin: { y: 0.8 },
+            colors: ['#22c55e', '#f97316', '#3b82f6']
+          });
+          return;
+        }
       }
-    } catch (err) {
-      console.error('Failed to send message:', err);
-    }
+    } catch {}
+
+    // Static SPA fallback
+    const newMsg = clientStore.addMessage(activeConversationId, currentUser.id, text);
+    setMessages(prev => [...prev, newMsg]);
+    fetchConversations(currentUser.id);
+    confetti({
+      particleCount: 50,
+      spread: 70,
+      origin: { y: 0.8 },
+      colors: ['#22c55e', '#f97316', '#3b82f6']
+    });
   };
 
   // Trigger AI icebreaker
@@ -258,12 +307,26 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!targetId) return;
 
     try {
-      await fetch(`/api/conversations/${targetId}/trigger-icebreaker`, {
+      const res = await fetch(`/api/conversations/${targetId}/trigger-icebreaker`, {
         method: 'POST'
       });
-    } catch (err) {
-      console.error('Failed to trigger icebreaker:', err);
+      if (res.ok) return;
+    } catch {}
+
+    // Static fallback
+    const iceMsg = clientStore.triggerIcebreaker(targetId);
+    if (targetId === activeConversationId) {
+      setMessages(prev => [...prev, iceMsg]);
     }
+    if (currentUser) {
+      fetchConversations(currentUser.id);
+    }
+    confetti({
+      particleCount: 40,
+      spread: 60,
+      origin: { y: 0.6 },
+      colors: ['#f97316', '#ea580c', '#fdba74']
+    });
   };
 
   // Simulate inactivity (Fast-forward)
@@ -272,17 +335,24 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!targetId) return;
 
     try {
-      await fetch(`/api/conversations/${targetId}/fast-forward`, {
+      const res = await fetch(`/api/conversations/${targetId}/fast-forward`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ days })
       });
-      if (currentUser) {
-        await fetchConversations(currentUser.id);
-        await fetchMessages(targetId);
+      if (res.ok) {
+        if (currentUser) {
+          await fetchConversations(currentUser.id);
+          await fetchMessages(targetId);
+        }
+        return;
       }
-    } catch (err) {
-      console.error('Failed to fast forward:', err);
+    } catch {}
+
+    clientStore.fastForward(targetId, days);
+    if (currentUser) {
+      await fetchConversations(currentUser.id);
+      await fetchMessages(targetId);
     }
   };
 
@@ -300,14 +370,20 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
           days
         })
       });
-      const data = await res.json();
-      if (data.conversation) {
-        setConversations(prev =>
-          prev.map(c => c.id === targetId ? { ...c, ...data.conversation } : c)
-        );
+      if (res.ok) {
+        const data = await res.json();
+        if (data.conversation) {
+          setConversations(prev =>
+            prev.map(c => c.id === targetId ? { ...c, ...data.conversation } : c)
+          );
+          return;
+        }
       }
-    } catch (err) {
-      console.error('Failed to update cadence:', err);
+    } catch {}
+
+    const updated = clientStore.updateCadence(targetId, currentUser.id, days);
+    if (updated && currentUser) {
+      fetchConversations(currentUser.id);
     }
   };
 
@@ -321,13 +397,20 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updates)
       });
-      const data = await res.json();
-      if (data.user) {
-        setCurrentUser(data.user);
-        await fetchUsers(data.user.id);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.user) {
+          setCurrentUser(data.user);
+          await fetchUsers(data.user.id);
+          return;
+        }
       }
-    } catch (err) {
-      console.error('Failed to update profile:', err);
+    } catch {}
+
+    const updated = clientStore.updateUser(currentUser.id, updates);
+    if (updated) {
+      setCurrentUser({ ...updated });
+      await fetchUsers(updated.id);
     }
   };
 
@@ -344,34 +427,37 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
           contactIdentifier: identifier.trim()
         })
       });
-      const data = await res.json();
-      if (data.conversation) {
-        await fetchConversations(currentUser.id);
-        setActiveConversationId(data.conversation.id);
-        return true;
+      if (res.ok) {
+        const data = await res.json();
+        if (data.conversation) {
+          await fetchConversations(currentUser.id);
+          setActiveConversationId(data.conversation.id);
+          return true;
+        }
       }
-      return false;
-    } catch (err) {
-      console.error('Failed to add contact:', err);
-      return false;
-    }
+    } catch {}
+
+    const newConv = clientStore.addContact(currentUser.id, identifier);
+    await fetchConversations(currentUser.id);
+    setActiveConversationId(newConv.id);
+    return true;
   };
 
   // Reset demo
   const resetDemo = async () => {
     try {
       await fetch('/api/reset-seeds', { method: 'POST' });
-      const allUsers = await fetchUsers();
-      if (allUsers.length > 0) {
-        setCurrentUser(allUsers[0]);
-        const convs = await fetchConversations(allUsers[0].id);
-        if (convs.length > 0) {
-          setActiveConversationId(convs[0].id);
-          await fetchMessages(convs[0].id);
-        }
+    } catch {}
+
+    clientStore.reset();
+    const allUsers = await fetchUsers();
+    if (allUsers.length > 0) {
+      setCurrentUser(allUsers[0]);
+      const convs = await fetchConversations(allUsers[0].id);
+      if (convs.length > 0) {
+        setActiveConversationId(convs[0].id);
+        await fetchMessages(convs[0].id);
       }
-    } catch (err) {
-      console.error('Failed to reset demo:', err);
     }
   };
 
@@ -382,17 +468,17 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     try {
       await fetch(`/api/conversations/${targetId}/clear`, { method: 'POST' });
-      setMessages([]);
-      if (currentUser) {
-        await fetchConversations(currentUser.id);
-      }
-    } catch (err) {
-      console.error('Failed to clear chat:', err);
+    } catch {}
+
+    clientStore.clearChat(targetId);
+    setMessages([]);
+    if (currentUser) {
+      await fetchConversations(currentUser.id);
     }
   };
 
   const sendTyping = () => {
-    if (!socket || !currentUser || !activeConversationId) return;
+    if (!socket?.connected || !currentUser || !activeConversationId) return;
     socket.emit('typing', {
       conversationId: activeConversationId,
       userId: currentUser.id,
@@ -401,7 +487,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const stopTyping = () => {
-    if (!socket || !currentUser || !activeConversationId) return;
+    if (!socket?.connected || !currentUser || !activeConversationId) return;
     socket.emit('stop_typing', {
       conversationId: activeConversationId,
       userId: currentUser.id
