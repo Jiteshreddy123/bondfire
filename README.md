@@ -22,7 +22,7 @@
 ## 🌐 Live Application
 
 Experience Bondfire directly in your browser:
-👉 **[https://bondfire-app.embarko.app](https://bondfire-app.embarko.app)**
+👉 **[https://bondfire-app.embarko.app]((https://bondfire-app.embarko.app/))**
 
 ---
 
