@@ -1,21 +1,34 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import {
   Send,
-  Flame,
   Calendar,
   RotateCcw,
-  Shield,
-  CheckCheck
+  CheckCheck,
+  QrCode,
+  Phone,
+  ArrowLeft,
+  Copy,
+  Check,
+  Sparkles,
+  Camera
 } from 'lucide-react';
 import { useChat } from '../context/ChatContext';
 import { IcebreakerCard } from './IcebreakerCard';
+import { AvatarBadge, CozyCampfireScene } from './CuteArtwork';
 
 interface ChatWindowProps {
   onOpenCadence: () => void;
   onOpenProfile: () => void;
+  onOpenConnect: (tab?: 'my-qr' | 'scan' | 'phone' | 'phone-login') => void;
+  onBackMobile?: () => void;
 }
 
-export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
+export const ChatWindow: React.FC<ChatWindowProps> = ({
+  onOpenCadence,
+  onOpenConnect,
+  onBackMobile
+}) => {
   const {
     currentUser,
     activeConversation,
@@ -30,14 +43,26 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
 
   const [inputText, setInputText] = useState('');
   const [isSparking, setIsSparking] = useState(false);
+  const [showInChatQr, setShowInChatQr] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const otherUser = activeConversation?.otherUser;
+  const isInvitedFriend = otherUser?.accountStatus === 'invited';
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, typingUsers]);
+
+  // Auto-open in-chat QR helper card if friend was just added by phone and hasn't joined yet
+  useEffect(() => {
+    if (isInvitedFriend) {
+      setShowInChatQr(true);
+    } else {
+      setShowInChatQr(false);
+    }
+  }, [activeConversation?.id, isInvitedFriend]);
 
   const handleSend = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -72,18 +97,55 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
     }
   };
 
+  const connectQrLink = currentUser
+    ? `${window.location.origin}/?connect=${encodeURIComponent(currentUser.id)}`
+    : window.location.origin;
+
+  const copyChatInvite = () => {
+    navigator.clipboard.writeText(connectQrLink);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
   if (!activeConversation) {
     return (
-      <div className="flex-1 bg-pastel-bg flex flex-col items-center justify-center p-8 text-center select-none">
-        <div className="w-16 h-16 rounded-3xl bg-pastel-peach border border-pastel-peachBorder flex items-center justify-center mb-4 shadow-soft">
-          <Flame className="w-8 h-8 text-brand-500 animate-pulse" />
-        </div>
-        <h2 className="text-xl font-bold text-pastel-textMain font-['Outfit'] mb-1.5">
-          Welcome to Bondfire
+      <div className="flex-1 cozy-paper-dots flex flex-col items-center justify-center p-6 sm:p-10 text-center select-none overflow-y-auto">
+        <CozyCampfireScene className="max-w-[280px] mb-2" />
+        <h2 className="font-['Fraunces'] text-2xl font-bold text-pastel-textMain mb-2">
+          Pull up a chair ☕
         </h2>
-        <p className="text-xs text-pastel-textMuted max-w-sm leading-relaxed">
-          Select a friend from the left sidebar to start chatting, or invite someone new to keep your bond alive.
+        <p className="text-xs sm:text-sm text-pastel-textMuted max-w-md leading-relaxed mb-6">
+          Select someone from your circle, or connect with a friend right now using a QR code or their phone number.
         </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg">
+          <button
+            onClick={() => onOpenConnect('my-qr')}
+            className="p-4 rounded-2xl bg-white hover:bg-pastel-peach/40 border border-pastel-border hover:border-pastel-peachBorder shadow-soft transition text-left space-y-1.5 group"
+          >
+            <QrCode className="w-5 h-5 text-brand-500 group-hover:scale-110 transition-transform" />
+            <div className="text-xs font-bold text-pastel-textMain">Show My QR</div>
+            <div className="text-[11px] text-pastel-textMuted">Let a friend scan you</div>
+          </button>
+
+          <button
+            onClick={() => onOpenConnect('scan')}
+            className="p-4 rounded-2xl bg-white hover:bg-pastel-sage/50 border border-pastel-border hover:border-pastel-sageBorder shadow-soft transition text-left space-y-1.5 group"
+          >
+            <Camera className="w-5 h-5 text-pastel-sageText group-hover:scale-110 transition-transform" />
+            <div className="text-xs font-bold text-pastel-textMain">Scan Friend's QR</div>
+            <div className="text-[11px] text-pastel-textMuted">Open browser camera</div>
+          </button>
+
+          <button
+            onClick={() => onOpenConnect('phone')}
+            className="p-4 rounded-2xl bg-white hover:bg-pastel-sky/50 border border-pastel-border hover:border-pastel-skyBorder shadow-soft transition text-left space-y-1.5 group"
+          >
+            <Phone className="w-5 h-5 text-pastel-skyText group-hover:scale-110 transition-transform" />
+            <div className="text-xs font-bold text-pastel-textMain">Phone Number</div>
+            <div className="text-[11px] text-pastel-textMuted">Connect via digits</div>
+          </button>
+        </div>
       </div>
     );
   }
@@ -93,87 +155,153 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
   );
 
   return (
-    <div className="flex-1 bg-pastel-bg flex flex-col h-full relative overflow-hidden">
+    <div className="flex-1 cozy-paper-dots flex flex-col h-full relative overflow-hidden">
       {/* Top Conversation Header */}
-      <div className="px-5 py-3 bg-white/80 backdrop-blur-md border-b border-pastel-border flex items-center justify-between z-10 shadow-soft">
-        {/* Contact Info */}
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <img
-              src={otherUser?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
-              alt={otherUser?.name || 'Contact'}
-              className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-soft"
-            />
-            <div className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
-          </div>
+      <div className="px-3.5 sm:px-5 py-3 bg-white/90 backdrop-blur-md border-b border-pastel-border flex items-center justify-between gap-2 z-10 shadow-xs">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {onBackMobile && (
+            <button
+              onClick={onBackMobile}
+              className="md:hidden p-2 -ml-1 rounded-xl hover:bg-pastel-canvas text-pastel-textMain transition"
+              title="Back to chats"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+          )}
 
-          <div>
+          <AvatarBadge user={otherUser} size="md" showStatus />
+
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-sm sm:text-base text-pastel-textMain">
-                {otherUser?.name || 'Contact'}
+              <h2 className="font-bold text-sm sm:text-base text-pastel-textMain truncate">
+                {otherUser?.name || 'Friend'}
               </h2>
-              <span className="text-xs text-pastel-textMuted bg-pastel-canvas px-2 py-0.5 rounded-full border border-pastel-border font-medium">
-                @{otherUser?.username || 'user'}
-              </span>
+              {isInvitedFriend && (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pastel-honey text-pastel-honeyText border border-pastel-honeyBorder shrink-0">
+                  Invited
+                </span>
+              )}
             </div>
-            <div className="text-xs text-pastel-textMuted mt-0.5 truncate max-w-sm">
-              {otherUser?.bio || 'Connected on Bondfire'}
+            <div className="text-[11px] text-pastel-textMuted flex items-center gap-1.5 truncate">
+              {otherUser?.phone && (
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <Phone className="w-3 h-3 text-brand-500" />
+                  {otherUser.phone}
+                </span>
+              )}
+              {otherUser?.bio && (
+                <span className="hidden sm:inline truncate text-pastel-textLight">
+                  • {otherUser.bio}
+                </span>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Action Controls & Simulator Bar */}
-        <div className="flex items-center gap-2.5">
+        {/* Action Controls including In-Chat QR Connect! */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Toggle Person-to-Person QR Code right in Chat Interface */}
+          <button
+            onClick={() => setShowInChatQr(v => !v)}
+            title="Show person-to-person connect QR code"
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-bold transition active:scale-95 ${
+              showInChatQr
+                ? 'bg-brand-500 text-white border-brand-500 shadow-xs'
+                : 'bg-white hover:bg-pastel-peach/60 text-pastel-textMain border-pastel-border'
+            }`}
+          >
+            <QrCode className="w-4 h-4" />
+            <span className="hidden lg:inline">Chat QR</span>
+          </button>
+
           {/* Cadence button */}
           <button
             onClick={onOpenCadence}
-            title="Configure Cadence"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-peach/70 hover:bg-pastel-peach border border-pastel-peachBorder text-xs font-semibold text-pastel-peachText transition shadow-xs"
+            title="Set check-in rhythm"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-sage/70 hover:bg-pastel-sage border border-pastel-sageBorder text-xs font-bold text-pastel-sageText transition"
           >
-            <Calendar className="w-4 h-4 text-brand-500" />
-            <span>Cadence: Every {activeConversation.cadenceDays}d</span>
-            {activeConversation.cadenceAgreed ? (
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            ) : (
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-            )}
+            <Calendar className="w-3.5 h-3.5" />
+            <span>{activeConversation.cadenceDays}d</span>
           </button>
 
-          {/* Clear Chat Button */}
+          {/* Clear Chat */}
           <button
             onClick={() => clearChat()}
-            title="Clear Chat Messages"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 hover:text-red-600 border border-pastel-border text-xs font-semibold text-pastel-textMuted transition active:scale-95 shadow-xs"
+            title="Clear chat"
+            className="p-2 rounded-xl bg-white hover:bg-pastel-rose hover:text-pastel-roseText border border-pastel-border text-pastel-textMuted transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Clear Chat</span>
           </button>
 
-          {/* Trigger AI Icebreaker Now */}
+          {/* Gentle Nudge Button */}
           <button
             onClick={handleManualSpark}
             disabled={isSparking}
-            title="Spark an instant AI icebreaker bridge"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 text-white text-xs font-bold transition shadow-soft hover:shadow-medium active:scale-95"
+            title="Drop an easy conversation starter"
+            className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-pastel-peach hover:bg-brand-500 hover:text-white text-pastel-peachText border border-pastel-peachBorder hover:border-brand-500 text-xs font-bold transition shadow-xs active:scale-95"
           >
-            <Flame className={`w-4 h-4 ${isSparking ? 'animate-spin' : 'animate-flame-pulse'}`} />
-            <span>{isSparking ? 'Synthesizing...' : 'Spark Bridge'}</span>
+            <Sparkles className={`w-3.5 h-3.5 ${isSparking ? 'animate-spin' : ''}`} />
+            <span>{isSparking ? 'Thinking...' : 'Nudge'}</span>
           </button>
         </div>
       </div>
 
-      {/* Messages Stream */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2.5">
-        {/* Soft Connection Banner */}
-        <div className="max-w-md mx-auto my-2 p-3.5 rounded-2xl bg-white/90 border border-brand-200/80 text-center shadow-soft">
-          <div className="flex items-center justify-center gap-1.5 text-xs text-brand-600 font-bold mb-1">
-            <Shield className="w-4 h-4 text-brand-500" />
-            Shame-Free Peace of Mind
+      {/* Expandable Person-to-Person QR Connection Card inside Chat Interface */}
+      {showInChatQr && (
+        <div className="bg-white/95 border-b border-pastel-peachBorder px-4 sm:px-6 py-4 shadow-soft animate-fade-in z-10">
+          <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-4">
+            <div className="p-2.5 rounded-2xl bg-[#FFFDF9] border-2 border-pastel-peachBorder shadow-xs shrink-0">
+              <QRCodeSVG
+                value={connectQrLink}
+                size={108}
+                bgColor="#FFFDF9"
+                fgColor="#2F2A26"
+                level="M"
+              />
+            </div>
+
+            <div className="flex-1 text-center sm:text-left space-y-1.5">
+              <div className="text-xs font-bold text-pastel-peachText">
+                {isInvitedFriend
+                  ? `Invite ${otherUser?.name} to join this chat 📱`
+                  : 'Person-to-Person Connect QR'}
+              </div>
+              <p className="text-xs text-pastel-textMuted leading-relaxed">
+                Have <strong>{otherUser?.name || 'your friend'}</strong> scan this QR code with their phone camera (or share your link) — they'll connect straight into this chat with no app download.
+              </p>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                <button
+                  onClick={copyChatInvite}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder text-xs font-bold hover:bg-brand-500 hover:text-white transition"
+                >
+                  {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedLink ? 'Copied!' : 'Copy Invite Link'}</span>
+                </button>
+                {otherUser?.phone && (
+                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-pastel-bg border border-pastel-border text-xs font-semibold text-pastel-textMain">
+                    <Phone className="w-3 h-3 text-brand-500" />
+                    {otherUser.phone}
+                  </span>
+                )}
+                <button
+                  onClick={() => setShowInChatQr(false)}
+                  className="text-xs text-pastel-textMuted hover:text-pastel-textMain px-2 py-1 font-medium"
+                >
+                  Hide
+                </button>
+              </div>
+            </div>
           </div>
-          <p className="text-xs text-pastel-textMuted leading-relaxed">
-            Neither of you needs to stress over breaking the ice. If conversation pauses for{' '}
-            <strong className="text-pastel-textMain">{activeConversation.cadenceDays} days</strong>, Bondfire AI
-            will softly rekindle things with a fresh bridge.
+        </div>
+      )}
+
+      {/* Messages Stream */}
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-2.5">
+        {/* Cozy Whisper Note */}
+        <div className="max-w-md mx-auto my-2 px-4 py-2.5 rounded-2xl bg-white/85 border border-pastel-border text-center shadow-xs">
+          <p className="text-[11px] text-pastel-textMuted leading-relaxed">
+            🌿 Quietly keeping an eye on things — if things go silent for{' '}
+            <strong className="text-pastel-textMain">{activeConversation.cadenceDays} days</strong>, we'll drop an easy topic for you both.
           </p>
         </div>
 
@@ -199,21 +327,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
           return (
             <div
               key={msg.id || index}
-              className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1 group animate-fade-in`}
+              className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1 animate-fade-in`}
             >
               <div
-                className={`max-w-[78%] sm:max-w-lg rounded-2xl px-4 py-2.5 shadow-soft transition ${
+                className={`max-w-[82%] sm:max-w-lg rounded-3xl px-4 py-2.5 shadow-xs ${
                   isMe
-                    ? 'bg-gradient-to-r from-brand-500 to-amber-500 text-white rounded-br-xs'
-                    : 'bg-white border border-pastel-border text-pastel-textMain rounded-bl-xs'
+                    ? 'bg-brand-500 text-white rounded-br-md'
+                    : 'bg-white border border-pastel-border text-pastel-textMain rounded-bl-md'
                 }`}
               >
                 <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap break-words">
                   {msg.content}
                 </p>
                 <div
-                  className={`flex items-center gap-1 justify-end mt-1 text-xs ${
-                    isMe ? 'text-amber-100' : 'text-pastel-textLight'
+                  className={`flex items-center gap-1 justify-end mt-1 text-[10px] ${
+                    isMe ? 'text-brand-100' : 'text-pastel-textLight'
                   }`}
                 >
                   <span>{formattedTime}</span>
@@ -226,13 +354,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
 
         {/* Typing Indicator */}
         {typingNames.length > 0 && (
-          <div className="flex items-center gap-2 text-xs text-pastel-textMuted pl-2">
-            <div className="flex gap-1">
+          <div className="flex items-center gap-2 text-xs text-pastel-textMuted pl-2 animate-fade-in">
+            <div className="flex gap-1 bg-white px-3 py-2 rounded-2xl border border-pastel-border shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce" />
               <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce [animation-delay:0.2s]" />
               <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce [animation-delay:0.4s]" />
             </div>
-            <span className="font-medium">{typingNames.join(', ')} is typing...</span>
+            <span className="font-medium text-xs">{typingNames.join(', ')} is typing...</span>
           </div>
         )}
 
@@ -240,20 +368,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ onOpenCadence }) => {
       </div>
 
       {/* Input Toolbar */}
-      <div className="p-3 sm:p-4 bg-white/90 backdrop-blur-md border-t border-pastel-border shadow-soft">
-        <form onSubmit={handleSend} className="flex items-center gap-2.5 max-w-4xl mx-auto">
+      <div className="p-3 sm:p-4 bg-white/90 backdrop-blur-md border-t border-pastel-border">
+        <form onSubmit={handleSend} className="flex items-center gap-2 max-w-4xl mx-auto">
           <input
             type="text"
             value={inputText}
             onChange={handleInputChange}
-            placeholder={`Message ${otherUser?.name || 'friend'}...`}
-            className="flex-1 bg-pastel-canvas/50 border border-pastel-border rounded-xl px-4 py-3 text-sm sm:text-base text-pastel-textMain placeholder:text-pastel-textLight focus:bg-white focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition shadow-inner"
+            placeholder={`Write to ${otherUser?.name || 'friend'}...`}
+            className="flex-1 bg-pastel-bg border border-pastel-border rounded-2xl px-4 py-3 text-sm sm:text-base text-pastel-textMain placeholder:text-pastel-textLight focus:bg-white focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition"
           />
 
           <button
             type="submit"
             disabled={!inputText.trim()}
-            className="px-4 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-amber-500 hover:from-brand-600 hover:to-amber-600 disabled:opacity-40 text-white font-bold transition flex items-center justify-center shadow-soft hover:shadow-medium active:scale-95 shrink-0"
+            className="p-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 disabled:opacity-40 text-white font-bold transition flex items-center justify-center shadow-soft active:scale-95 shrink-0"
           >
             <Send className="w-4 h-4" />
           </button>

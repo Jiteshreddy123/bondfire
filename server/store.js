@@ -4,133 +4,31 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_FILE = path.join(__dirname, 'bondfire_db.json');
 
-const INITIAL_SEEDS = {
-  users: [
-    {
-      id: 'user_arjun',
-      name: 'Arjun Sharma',
-      username: 'arjun',
-      phone: '+91 98765 43210',
-      email: 'arjun@bondfire.app',
-      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
-      bio: 'Bangalore tech builder & filter coffee enthusiast. Terrible at texting back, but always here.',
-      characteristics: [
-        'South Indian Filter Kaapi & Specialty Pour Overs',
-        'Sci-Fi Cinema & Christopher Nolan Movies',
-        'Weekend Badminton & Fitness',
-        'Indie Board Games (Catan, Splendor)',
-        'Coke Studio & Acoustic Indie Rock',
-        'Mechanical Keyboards'
-      ],
-      createdAt: Date.now() - 30 * 86400000
-    },
-    {
-      id: 'user_ananya',
-      name: 'Ananya Iyer',
-      username: 'ananya',
-      phone: '+91 98123 45678',
-      email: 'ananya@bondfire.app',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      bio: 'Product designer in Indiranagar. Constantly hunting for the perfect Mysore Pak & Kaapi.',
-      characteristics: [
-        'Authentic Degree Filter Kaapi & Bean Profiling',
-        'Carnatic Fusion & A.R. Rahman Classics',
-        'Mani Ratnam & Malayalam Cinema',
-        'Clay Pottery & Terracotta Art',
-        'Indie Board Games & Storytelling'
-      ],
-      createdAt: Date.now() - 25 * 86400000
-    },
-    {
-      id: 'user_rohan',
-      name: 'Rohan Verma',
-      username: 'rohan',
-      phone: '+91 97654 32109',
-      email: 'rohan@bondfire.app',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-      bio: 'Old Delhi street food explorer, die-hard cricket fan, and weekend Himalayan trekker.',
-      characteristics: [
-        'Street Food Walks & Masala Chai',
-        'Test Cricket & IPL Strategy',
-        'Himalayan High-Altitude Treks (Kedarkantha, Hampta Pass)',
-        '90s Bollywood Nostalgia & Kishore Kumar',
-        'Historical Architecture & Monument Photography'
-      ],
-      createdAt: Date.now() - 20 * 86400000
-    }
-  ],
-  conversations: [
-    {
-      id: 'conv_arjun_ananya',
-      participantIds: ['user_arjun', 'user_ananya'],
-      cadenceDays: 7, // 1 week mutually agreed
-      cadenceProposals: {
-        'user_arjun': 7,
-        'user_ananya': 7
-      },
-      cadenceAgreed: true,
-      lastActivityAt: Date.now() - (6.5 * 86400000), // 6.5 days dormant (ready for icebreaker!)
-      lastIcebreakerAt: null,
-      activeIcebreakerId: null,
-      status: 'active'
-    },
-    {
-      id: 'conv_arjun_rohan',
-      participantIds: ['user_arjun', 'user_rohan'],
-      cadenceDays: 14, // 2 weeks mutually agreed
-      cadenceProposals: {
-        'user_arjun': 14,
-        'user_rohan': 14
-      },
-      cadenceAgreed: true,
-      lastActivityAt: Date.now() - (15 * 86400000), // 15 days dormant (past due for zero-overlap bridge!)
-      lastIcebreakerAt: null,
-      activeIcebreakerId: null,
-      status: 'active'
-    }
-  ],
-  messages: [
-    // Seed messages between Arjun and Ananya
-    {
-      id: 'msg_1',
-      conversationId: 'conv_arjun_ananya',
-      senderId: 'user_ananya',
-      type: 'text',
-      content: 'Arjun! Did you finally check out that new roastery in Koramangala they were raving about?',
-      timestamp: Date.now() - (7 * 86400000),
-      status: 'read'
-    },
-    {
-      id: 'msg_2',
-      conversationId: 'conv_arjun_ananya',
-      senderId: 'user_arjun',
-      type: 'text',
-      content: 'Yes! Had their Chikmagalur single-estate brew yesterday. Hands down the smoothest cup I’ve had in months.',
-      timestamp: Date.now() - (6.5 * 86400000),
-      status: 'read'
-    },
-    // Seed messages between Arjun and Rohan
-    {
-      id: 'msg_r1',
-      conversationId: 'conv_arjun_rohan',
-      senderId: 'user_rohan',
-      type: 'text',
-      content: 'Arjun bhai! Great catching up at the college reunion last month. Hope Bangalore traffic is treating you gently!',
-      timestamp: Date.now() - (16 * 86400000),
-      status: 'read'
-    },
-    {
-      id: 'msg_r2',
-      conversationId: 'conv_arjun_rohan',
-      senderId: 'user_arjun',
-      type: 'text',
-      content: 'Haha same here Rohan! Always good seeing you man. We definitely need to plan that Hampta Pass trek soon.',
-      timestamp: Date.now() - (15 * 86400000),
-      status: 'read'
-    }
-  ]
+// Use Embarko's persistent DATA_DIR when deployed, otherwise local server dir
+const STORAGE_DIR = process.env.DATA_DIR || __dirname;
+try {
+  if (!fs.existsSync(STORAGE_DIR)) {
+    fs.mkdirSync(STORAGE_DIR, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Could not verify STORAGE_DIR:', err.message);
+}
+
+const DATA_FILE = path.join(STORAGE_DIR, 'bondfire_db.json');
+
+export function normalizePhone(raw = '') {
+  const digits = String(raw).replace(/\D/g, '');
+  if (!digits) return '';
+  // Match last 10 digits if >= 10 digits (handles +91 vs local 10-digit cleanly)
+  return digits.length >= 10 ? digits.slice(-10) : digits;
+}
+
+const EMPTY_DB = {
+  users: [],
+  conversations: [],
+  messages: [],
+  loginTokens: {}
 };
 
 export class Store {
@@ -143,23 +41,35 @@ export class Store {
       if (fs.existsSync(DATA_FILE)) {
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
         const parsed = JSON.parse(raw);
-        // If it's old legacy users (Alex/Samira), upgrade to Indian seeds!
-        if (parsed.users && parsed.users.some(u => u.username === 'alex')) {
-          this.save(INITIAL_SEEDS);
-          return JSON.parse(JSON.stringify(INITIAL_SEEDS));
+        // Clean upgrade if old mock seed-only file exists with no real users
+        if (
+          parsed &&
+          Array.isArray(parsed.users) &&
+          parsed.users.length > 0 &&
+          parsed.users.every(u => ['user_arjun', 'user_ananya', 'user_rohan'].includes(u.id))
+        ) {
+          this.save(EMPTY_DB);
+          return JSON.parse(JSON.stringify(EMPTY_DB));
         }
-        return parsed;
+        return {
+          users: parsed.users || [],
+          conversations: parsed.conversations || [],
+          messages: parsed.messages || [],
+          loginTokens: parsed.loginTokens || {}
+        };
       }
     } catch (e) {
-      console.warn('Could not read existing store file, initializing seeds:', e.message);
+      console.warn('Could not read existing store file, initializing clean db:', e.message);
     }
-    this.save(INITIAL_SEEDS);
-    return JSON.parse(JSON.stringify(INITIAL_SEEDS));
+    this.save(EMPTY_DB);
+    return JSON.parse(JSON.stringify(EMPTY_DB));
   }
 
   save(data = this.data) {
     try {
-      fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
+      const tempFile = `${DATA_FILE}.tmp`;
+      fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), 'utf-8');
+      fs.renameSync(tempFile, DATA_FILE);
     } catch (e) {
       console.error('Failed to write store file:', e.message);
     }
@@ -173,22 +83,78 @@ export class Store {
     return this.data.users.find(u => u.id === id);
   }
 
+  findUserByPhone(rawPhone) {
+    const norm = normalizePhone(rawPhone);
+    if (!norm) return null;
+    return this.data.users.find(u => normalizePhone(u.phone) === norm) || null;
+  }
+
+  findUserByIdentifier(identifier) {
+    const clean = String(identifier || '').trim().toLowerCase();
+    const normPhone = normalizePhone(identifier);
+    return (
+      this.data.users.find(u => {
+        if (normPhone && normalizePhone(u.phone) === normPhone) return true;
+        if (u.username && u.username.toLowerCase() === clean.replace(/^@/, '')) return true;
+        if (u.id === identifier) return true;
+        return false;
+      }) || null
+    );
+  }
+
   updateUser(id, updates) {
     const user = this.getUser(id);
     if (!user) return null;
+    if (updates.phone) {
+      updates.phoneNormalized = normalizePhone(updates.phone);
+    }
     Object.assign(user, updates);
     this.save();
     return user;
   }
 
   addUser(userData) {
-    this.data.users.push(userData);
+    const record = {
+      ...userData,
+      phoneNormalized: normalizePhone(userData.phone),
+      createdAt: userData.createdAt || Date.now()
+    };
+    this.data.users.push(record);
     this.save();
-    return userData;
+    return record;
+  }
+
+  // Login tokens for seamless QR session transfer (desktop <-> phone)
+  createLoginToken(userId, token) {
+    const now = Date.now();
+    // Prune expired tokens
+    for (const [k, v] of Object.entries(this.data.loginTokens || {})) {
+      if (v.expiresAt < now) delete this.data.loginTokens[k];
+    }
+    this.data.loginTokens[token] = {
+      userId,
+      createdAt: now,
+      expiresAt: now + 15 * 60 * 1000 // 15 min
+    };
+    this.save();
+    return this.data.loginTokens[token];
+  }
+
+  redeemLoginToken(token) {
+    const entry = this.data.loginTokens?.[token];
+    if (!entry) return null;
+    if (entry.expiresAt < Date.now()) {
+      delete this.data.loginTokens[token];
+      this.save();
+      return null;
+    }
+    return this.getUser(entry.userId) || null;
   }
 
   getConversationsForUser(userId) {
-    return this.data.conversations.filter(c => c.participantIds.includes(userId));
+    return this.data.conversations
+      .filter(c => c.participantIds.includes(userId))
+      .sort((a, b) => (b.lastActivityAt || 0) - (a.lastActivityAt || 0));
   }
 
   getConversation(id) {
@@ -204,14 +170,15 @@ export class Store {
   }
 
   createConversation(participantIds, cadenceDays = 7) {
-    const existing = this.data.conversations.find(c =>
-      c.participantIds.length === participantIds.length &&
-      participantIds.every(id => c.participantIds.includes(id))
+    const existing = this.data.conversations.find(
+      c =>
+        c.participantIds.length === participantIds.length &&
+        participantIds.every(id => c.participantIds.includes(id))
     );
     if (existing) return existing;
 
     const newConv = {
-      id: 'conv_' + Date.now(),
+      id: 'conv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       participantIds,
       cadenceDays,
       cadenceProposals: {
@@ -235,18 +202,16 @@ export class Store {
 
   addMessage(msg) {
     this.data.messages.push(msg);
-    // Update conversation lastActivityAt if it's a human message
     if (msg.senderId !== 'bondfire-ai') {
       const conv = this.getConversation(msg.conversationId);
       if (conv) {
         conv.lastActivityAt = msg.timestamp || Date.now();
-        // If there was an active icebreaker, mark that someone engaged with it!
         if (conv.activeIcebreakerId) {
           const iceMsg = this.data.messages.find(m => m.id === conv.activeIcebreakerId);
           if (iceMsg && iceMsg.icebreakerData) {
             iceMsg.icebreakerData.repliedTo = true;
           }
-          conv.activeIcebreakerId = null; // Cleared because conversation has restarted
+          conv.activeIcebreakerId = null;
         }
       }
     }
@@ -270,7 +235,6 @@ export class Store {
     const conv = this.getConversation(conversationId);
     if (!conv) return null;
 
-    // If an existing icebreaker was unanswered, mark it as replaced
     if (conv.activeIcebreakerId) {
       const oldMsg = this.data.messages.find(m => m.id === conv.activeIcebreakerId);
       if (oldMsg && oldMsg.icebreakerData) {
@@ -278,18 +242,11 @@ export class Store {
       }
     }
 
-    // Add the new icebreaker message
     this.data.messages.push(newIcebreakerMessage);
     conv.activeIcebreakerId = newIcebreakerMessage.id;
     conv.lastIcebreakerAt = newIcebreakerMessage.timestamp;
     this.save();
     return newIcebreakerMessage;
-  }
-
-  resetSeeds() {
-    this.data = JSON.parse(JSON.stringify(INITIAL_SEEDS));
-    this.save();
-    return this.data;
   }
 }
 

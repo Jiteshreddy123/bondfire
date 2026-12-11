@@ -1,86 +1,87 @@
-import React, { useEffect } from 'react';
-import { Flame, RefreshCw, UserCheck } from 'lucide-react';
+import React from 'react';
+import { QrCode, LogOut, Camera } from 'lucide-react';
 import { useChat } from '../context/ChatContext';
+import { AvatarBadge } from './CuteArtwork';
 
 interface UserSwitcherProps {
   onOpenProfile: () => void;
+  onOpenConnect: (tab: 'my-qr' | 'scan' | 'phone' | 'phone-login') => void;
   onBackToLanding?: () => void;
 }
 
-export const UserSwitcher: React.FC<UserSwitcherProps> = ({ onBackToLanding }) => {
-  const { users, currentUser, switchUser, resetDemo } = useChat();
-
-  // Clear any residual zoom override from previous attempts
-  useEffect(() => {
-    localStorage.removeItem('bondfire_zoom');
-    document.documentElement.style.removeProperty('--app-zoom');
-    document.documentElement.style.removeProperty('zoom');
-  }, []);
+export const UserSwitcher: React.FC<UserSwitcherProps> = ({
+  onOpenProfile,
+  onOpenConnect,
+  onBackToLanding
+}) => {
+  const { currentUser, logout } = useChat();
 
   return (
-    <header className="bg-pastel-canvas/90 backdrop-blur-md border-b border-pastel-border px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs select-none">
-      {/* Brand & Tagline (Clickable to return to Landing Page) */}
+    <header className="bg-white/85 backdrop-blur-md border-b border-pastel-border px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 select-none z-20">
+      {/* Brand */}
       <div
         onClick={onBackToLanding}
         className="flex items-center gap-2.5 cursor-pointer hover:opacity-85 transition group"
-        title="Return to Landing Page"
+        title="Home"
       >
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-500 to-amber-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-          <Flame className="w-4.5 h-4.5 text-white animate-flame-pulse" />
+        <div className="w-9 h-9 rounded-2xl bg-pastel-peach border border-pastel-peachBorder flex items-center justify-center shadow-xs text-lg group-hover:scale-105 transition-transform">
+          <span>🪵</span>
         </div>
         <div>
-          <div className="flex items-center gap-2">
-            <span className="font-['Outfit'] font-extrabold text-pastel-textMain text-base tracking-tight group-hover:text-brand-600 transition">
-              Bondfire
-            </span>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder">
-              Web App
-            </span>
-          </div>
+          <span className="font-['Fraunces'] font-bold text-pastel-textMain text-lg tracking-tight block leading-none">
+            Bondfire
+          </span>
+          <span className="hidden md:block text-[11px] text-pastel-textMuted font-medium mt-0.5">
+            Stay close, without the awkwardness
+          </span>
         </div>
-        <span className="hidden xl:inline text-pastel-textMuted font-medium text-xs pl-2.5 border-l border-pastel-border">
-          Keeping connections alive without the awkwardness & embarrassment
-        </span>
       </div>
 
-      {/* Right Controls: Persona Switcher + Reset */}
-      <div className="flex items-center gap-3">
-        {/* Demo Switcher */}
-        <div className="flex items-center gap-1.5 bg-white/80 p-1 rounded-xl border border-pastel-border shadow-soft">
-          <span className="text-xs text-pastel-textMuted font-semibold px-2 hidden sm:inline flex items-center gap-1">
-            <UserCheck className="w-4 h-4 text-brand-500" />
-            <span>Viewing:</span>
-          </span>
-          {users.map(u => {
-            const isSelected = currentUser?.id === u.id;
-            return (
-              <button
-                key={u.id}
-                onClick={() => switchUser(u.id)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                  isSelected
-                    ? 'bg-gradient-to-r from-brand-500 to-amber-500 text-white shadow-soft'
-                    : 'text-pastel-textMuted hover:text-pastel-textMain hover:bg-stone-50'
-                }`}
-              >
-                <img
-                  src={u.avatar}
-                  alt={u.name}
-                  className="w-5 h-5 rounded-full object-cover border border-white/60"
-                />
-                <span>{u.name.split(' ')[0]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Reset Demo State Button */}
+      {/* Right Actions: QR Pass + Scan + Current User + Logout */}
+      <div className="flex items-center gap-2">
         <button
-          onClick={resetDemo}
-          title="Reset to fresh demo state"
-          className="p-2 rounded-xl bg-white/80 hover:bg-stone-100 text-pastel-textMuted hover:text-pastel-textMain border border-pastel-border transition shadow-soft"
+          onClick={() => onOpenConnect('my-qr')}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pastel-peach/80 hover:bg-pastel-peach text-pastel-peachText border border-pastel-peachBorder text-xs font-bold transition active:scale-95"
         >
-          <RefreshCw className="w-4 h-4" />
+          <QrCode className="w-4 h-4" />
+          <span className="hidden sm:inline">My QR</span>
+        </button>
+
+        <button
+          onClick={() => onOpenConnect('scan')}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pastel-sage/80 hover:bg-pastel-sage text-pastel-sageText border border-pastel-sageBorder text-xs font-bold transition active:scale-95"
+        >
+          <Camera className="w-4 h-4" />
+          <span className="hidden sm:inline">Scan</span>
+        </button>
+
+        {currentUser && (
+          <button
+            onClick={onOpenProfile}
+            className="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-2xl bg-pastel-bg hover:bg-pastel-canvas border border-pastel-border transition"
+            title="Edit your profile & private vibes"
+          >
+            <AvatarBadge user={currentUser} size="sm" />
+            <div className="text-left">
+              <div className="text-xs font-bold text-pastel-textMain leading-tight">
+                {currentUser.name}
+              </div>
+              <div className="text-[10px] text-pastel-textMuted leading-tight">
+                {currentUser.phone}
+              </div>
+            </div>
+          </button>
+        )}
+
+        <button
+          onClick={() => {
+            logout();
+            onBackToLanding?.();
+          }}
+          title="Sign out"
+          className="p-2 rounded-xl bg-pastel-bg hover:bg-pastel-rose hover:text-pastel-roseText text-pastel-textMuted border border-pastel-border transition"
+        >
+          <LogOut className="w-4 h-4" />
         </button>
       </div>
     </header>

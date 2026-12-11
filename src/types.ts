@@ -3,11 +3,14 @@ export interface User {
   name: string;
   username: string;
   phone: string;
-  email: string;
-  avatar: string;
+  email?: string;
+  avatar?: string;
+  avatarEmoji?: string;
+  avatarBg?: string;
   bio: string;
   characteristics?: string[];
   characteristicsCount?: number;
+  accountStatus?: 'online' | 'invited';
   createdAt: number;
 }
 

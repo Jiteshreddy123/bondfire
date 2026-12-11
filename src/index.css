@@ -4,23 +4,28 @@
 
 @layer base {
   html {
-    /* Generously sized, clear, and comfortable to read */
-    font-size: 18px;
+    font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
-  
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
   body {
-    background-color: #FAF7F2;
-    color: #2C2724;
+    background-color: #FBF8F3;
+    color: #2F2A26;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 }
 
-/* Custom Soothing Scrollbar */
+/* Soft Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -28,29 +33,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(168, 161, 153, 0.4);
+  background: rgba(169, 159, 150, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.5);
+  background: rgba(228, 108, 64, 0.45);
 }
 
-/* Warm Ember & Pastel Glows */
-.pastel-card-glow {
-  box-shadow: 0 4px 20px -2px rgba(249, 115, 22, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+.cozy-paper-dots {
+  background-color: #FBF8F3;
+  background-image: radial-gradient(#E4DACB 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-.pastel-gradient-warm {
-  background: linear-gradient(135deg, #FFF7ED 0%, #FFF2E8 50%, #FEF3C7 100%);
-}
-
-.flame-gradient {
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 50%, #C2410C 100%);
-}
-
-.flame-text {
-  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #D97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.warm-text-accent {
+  color: #D2582E;
 }

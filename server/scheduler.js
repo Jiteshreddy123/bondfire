@@ -6,18 +6,32 @@ export class Scheduler {
   constructor(io) {
     this.io = io;
     this.intervalId = null;
+    this.lastEvalAt = 0;
+    this.isEvaluating = false;
   }
 
   start(intervalMs = 15000) {
     if (this.intervalId) clearInterval(this.intervalId);
     this.intervalId = setInterval(() => {
-      this.evaluateAll();
+      this.maybeEvaluate();
     }, intervalMs);
-    console.log(`[Bondfire Scheduler] Running inactivity evaluation every ${intervalMs / 1000}s`);
+    console.log(`[Bondfire] Gentle inactivity monitor active (${intervalMs / 1000}s)`);
   }
 
   stop() {
     if (this.intervalId) clearInterval(this.intervalId);
+  }
+
+  async maybeEvaluate(minIntervalMs = 10000) {
+    const now = Date.now();
+    if (this.isEvaluating || now - this.lastEvalAt < minIntervalMs) return;
+    this.lastEvalAt = now;
+    this.isEvaluating = true;
+    try {
+      await this.evaluateAll();
+    } finally {
+      this.isEvaluating = false;
+    }
   }
 
   async evaluateAll() {
@@ -30,17 +44,15 @@ export class Scheduler {
       const userA = userMap.get(conv.participantIds[0]);
       const userB = userMap.get(conv.participantIds[1]);
       if (!userA || !userB) continue;
+      // Don't auto-drop prompts in pending phone-invite chats before the friend joins
+      if (userA.accountStatus === 'invited' || userB.accountStatus === 'invited') continue;
 
       const now = Date.now();
       const requiredInactivityMs = (conv.cadenceDays || 7) * 86400000;
       const actualInactivityMs = now - (conv.lastActivityAt || now);
 
-      // Rule #2: Dormancy check - has it reached or exceeded the agreed threshold?
       if (actualInactivityMs >= requiredInactivityMs) {
-        // Has an icebreaker already been dropped recently that hasn't expired?
-        const timeSinceIcebreaker = conv.lastIcebreakerAt ? (now - conv.lastIcebreakerAt) : Infinity;
-
-        // If no icebreaker yet, or if previous icebreaker was dropped longer than the cadence ago and ignored
+        const timeSinceIcebreaker = conv.lastIcebreakerAt ? now - conv.lastIcebreakerAt : Infinity;
         if (!conv.activeIcebreakerId || timeSinceIcebreaker >= requiredInactivityMs) {
           await this.triggerIcebreaker(conv.id, 'scheduled');
         }
@@ -58,7 +70,6 @@ export class Scheduler {
 
     const history = store.getMessages(conversationId);
 
-    // Call AI engine
     const icebreakerData = await generateIcebreaker({
       userA,
       userB,
@@ -76,17 +87,15 @@ export class Scheduler {
       status: 'delivered'
     };
 
-    // Rule #3: Cleanly replace unanswered prompt instead of piling up
     store.replaceActiveIcebreaker(conversationId, newMsg);
 
-    // Broadcast real-time to both connected clients
     if (this.io) {
       this.io.to(conversationId).emit('message_received', newMsg);
       this.io.to(conversationId).emit('conversation_updated', store.getConversation(conversationId));
       this.io.emit('global_update', { type: 'icebreaker_triggered', conversationId });
     }
 
-    console.log(`[Bondfire AI] Dropped icebreaker in ${conversationId} (${reason}): ${icebreakerData.headline}`);
+    console.log(`[Bondfire] Conversation nudge dropped in ${conversationId} (${reason}): ${icebreakerData.headline}`);
     return newMsg;
   }
 }
